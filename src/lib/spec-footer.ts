@@ -183,7 +183,7 @@ export const specFooter: SpecFooterSection[] = [
     title: "7. Promotional Campaigns",
     columns: [
       {
-        heading: "Seasonal",
+        heading: "Live Deals",
         items: [
           { label: "Black Friday", href: "/deals/black-friday" },
           { label: "Cyber Monday", href: "/deals/cyber-monday" },
@@ -192,22 +192,12 @@ export const specFooter: SpecFooterSection[] = [
           { label: "New Year", href: "/deals/new-year" },
           { label: "Boxing Day", href: "/deals/boxing-day" },
           { label: "Year-End Clearance", href: "/deals/year-end-clearance" },
-        ],
-      },
-      {
-        heading: "Holidays & Seasons",
-        items: [
           { label: "Easter", href: "/deals/easter" },
           { label: "Valentine's Day", href: "/deals/valentines-day" },
           { label: "Summer Sale", href: "/deals/summer-sale" },
           { label: "Spring Sale", href: "/deals/spring-sale" },
           { label: "Halloween", href: "/deals/halloween" },
           { label: "World Productivity Day", href: "/deals/world-productivity-day" },
-        ],
-      },
-      {
-        heading: "Special Offers",
-        items: [
           { label: "Back to Business", href: "/deals/back-to-business" },
           { label: "Anniversary", href: "/deals/anniversary" },
           { label: "Founders' Day", href: "/deals/founders-day" },

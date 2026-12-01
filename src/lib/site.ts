@@ -17,4 +17,13 @@ export const site = {
     bookCall: `${APP}/book-a-call/`,
     extension: `${APP}/extension/download`,
   },
+  // TODO: replace with the real support inbox and social profile URLs.
+  email: "support@prl.gg",
+  social: {
+    facebook: "https://www.facebook.com/",
+    instagram: "https://www.instagram.com/",
+    linkedin: "https://www.linkedin.com/",
+    x: "https://x.com/",
+    youtube: "https://www.youtube.com/",
+  },
 } as const;

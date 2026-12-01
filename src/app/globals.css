@@ -191,3 +191,6 @@
   color: transparent;
 }
 .prose-prl p { margin-bottom: 1rem; line-height: 1.7; color: var(--color-ink-700); }
+
+/* Footer spans the full viewport width (not the page container). */
+@utility footer-x { @apply w-full px-4 sm:px-6 lg:px-10 2xl:px-16; }

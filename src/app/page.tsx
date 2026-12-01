@@ -13,6 +13,7 @@ import { ProtectionDemo } from "@/components/demos/ProtectionDemo";
 import { UtmBuilder } from "@/components/demos/UtmBuilder";
 import { QrDemo } from "@/components/demos/QrDemo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { linkLabel } from "@/lib/page-names";
 import { toTitleCase } from "@/lib/text";
 
 export const metadata: Metadata = {
@@ -92,7 +93,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.links.signup} className="btn-primary">Create A Short Link <ArrowRight className="size-4" aria-hidden /></a>
-              <Link href="/features" className="btn-ghost">Explore Features</Link>
+              <Link href="/features" className="btn-ghost">{linkLabel("/features", "Features")}</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-500">
               <li className="flex items-center gap-2"><Bolt className="size-4 text-gold-600" aria-hidden /> Millisecond redirects</li>
@@ -121,12 +122,12 @@ export default function Home() {
             {CAPABILITIES.map((c) => (
               <Link key={c.title} href={c.href} className="card group p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-[var(--shadow-lift)]">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><c.icon className="size-5" aria-hidden /></span>
-                <h3 className="mt-5 text-lg font-bold group-hover:text-emerald-700">{c.title}</h3>
+                <h3 className="mt-5 text-lg font-bold group-hover:text-emerald-700">{linkLabel(c.href, c.title)}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{c.body}</p>
               </Link>
             ))}
           </div>
-          <p className="mt-8"><Link href="/features" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">See Every Feature <ArrowRight className="size-4" aria-hidden /></Link></p>
+          <p className="mt-8"><Link href="/features" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel("/features", "Features")} <ArrowRight className="size-4" aria-hidden /></Link></p>
         </div>
       </section>
 
@@ -134,7 +135,7 @@ export default function Home() {
       <Feature id="create" eyebrow="Create" title="Turn any URL into a powerful short link" body="Paste a long, parameter-heavy URL and get back something short enough for a bio, a billboard or a WhatsApp message, with your own slug on the end." points={["Custom slugs beat random characters every time.", "Every link gets a QR code the moment it exists.", "People can see where a branded link goes before they tap it."]} href="/features/url-shortening" cta="Explore URL Shortening" demo={<ShortenerDemo />} />
       <Feature id="analytics" eyebrow="Measure" title="Know what happens after every click" body="A short link is only half the story. PRL.gg records the other half: who clicked, from where, on what, and how it changed over time." points={["Sources and referrers show whether traffic came from Instagram, email or a partner site.", "Devices and browsers tell you which audience you actually have.", "Unique visitors separate genuine reach from repeat taps."]} href="/features/link-analytics" cta="See Link Analytics" demo={<AnalyticsDemo />} flip />
       <Feature id="security" eyebrow="Control" title="Links that expire, lock and switch off" body="Time-boxed offers shouldn't outlive the offer, and some links aren't for everyone. Give a link a deadline or a password, and keep it fully tracked." points={["Pick an expiry date and the redirect stops when the window closes.", "Change the password or disable the link in a click.", "Protected links keep reporting clicks and sources."]} href="/features/link-security" cta="Explore Security Controls" demo={<ProtectionDemo />} />
-      <Feature id="utm" eyebrow="Campaigns" title="Build trackable campaign links in seconds" body="Give every channel its own slug and its own UTM set, then read the whole campaign as one number, without exporting a spreadsheet." points={["Consistent parameters, with no mistyped values breaking reports.", "A source check warns when a link's source doesn't match its URL.", "Credit links to referrers, affiliates and coupons."]} href="/features/utm-tracking" cta="Open The UTM Builder" demo={<UtmBuilder />} flip />
+      <Feature id="utm" eyebrow="Campaigns" title="Build trackable campaign links in seconds" body="Give every channel its own slug and its own UTM set, then read the whole campaign as one number, without exporting a spreadsheet." points={["Consistent parameters, with no mistyped values breaking reports.", "A source check warns when a link's source doesn't match its URL.", "Credit links to referrers, affiliates and coupons."]} href="/tools/utm-builder" cta="UTM Builder" demo={<UtmBuilder />} flip />
       <Feature id="qr-codes" eyebrow="QR codes" title="Every link can become a QR code" body="Print it on a brochure, a property board, a menu, an event badge or a product box. The QR points at your Personal Redirect Link, so you can change the destination later without reprinting anything." points={["Generated instantly with every short link.", "QR scans show up in analytics like any other source.", "Update the destination and every printed code follows."]} href="/features/qr-code-generator" cta="Explore QR Codes" demo={<QrDemo />} />
 
       {/* Security grid */}
@@ -152,7 +153,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <Link href="/features/link-security" className="btn-gold mt-10">Explore Link Security <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href="/features/link-security" className="btn-gold mt-10">{linkLabel("/features/link-security", "Link Security")} <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
       </section>
 
@@ -164,7 +165,7 @@ export default function Home() {
             {USE_CASES.map((u) => (
               <Link key={u.title} href={u.href} className="card group p-6 transition hover:border-emerald-500">
                 <u.icon className="size-6 text-emerald-600" aria-hidden />
-                <h3 className="mt-4 text-lg font-bold group-hover:text-emerald-700">{u.title}</h3>
+                <h3 className="mt-4 text-lg font-bold group-hover:text-emerald-700">{linkLabel(u.href, u.title)}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{u.body}</p>
               </Link>
             ))}
@@ -185,7 +186,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <p className="mt-10 text-center"><Link href="/how-it-works" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">Read The Full Walkthrough <ArrowRight className="size-4" aria-hidden /></Link></p>
+          <p className="mt-10 text-center"><Link href="/how-it-works" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel("/how-it-works", "How It Works")} <ArrowRight className="size-4" aria-hidden /></Link></p>
         </div>
       </section>
 
@@ -222,7 +223,7 @@ export default function Home() {
             <SectionHeading eyebrow="Scale" title="Hundreds of links without the busywork" intro="Upload a spreadsheet and PRL.gg builds the whole set, slug by slug and campaign by campaign. Each link is tracked and QR-ready from the first second." />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/features/bulk-link-creation" className="btn-primary">Bulk Link Creation</Link>
-              <Link href="/bulk-and-api-enquiries" className="btn-ghost">Talk To Us About Bulk &amp; API</Link>
+              <Link href="/bulk-and-api-enquiries" className="btn-ghost">{linkLabel("/bulk-and-api-enquiries", "Bulk And API Enquiries")}</Link>
             </div>
           </div>
           <div className="card grid min-w-0 grid-cols-1 gap-3 p-4 font-mono text-sm sm:p-6">
@@ -238,7 +239,7 @@ export default function Home() {
 
       <section id="faq" className="container-x py-12">
         <FaqList faqs={FAQS} title="Questions, Answered" />
-        <p className="-mt-4 pb-8"><Link href="/resources/faq" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline"> All Questions <ArrowRight className="size-4" aria-hidden /></Link></p>
+        <p className="-mt-4 pb-8"><Link href="/resources/faq" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel("/resources/faq", "FAQ")} <ArrowRight className="size-4" aria-hidden /></Link></p>
       </section>
 
       <CtaBand />
@@ -259,7 +260,7 @@ function Feature({ id, eyebrow, title, body, points, href, cta, demo, flip }: { 
               <li key={p} className="flex gap-3"><BadgeCheck className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden /><span>{p}</span></li>
             ))}
           </ul>
-          <Link href={href} className="mt-7 inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{cta} <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href={href} className="mt-7 inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel(href, cta)} <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
         <div className={`min-w-0 ${flip ? "lg:order-1" : ""}`}>{demo}</div>
       </div>

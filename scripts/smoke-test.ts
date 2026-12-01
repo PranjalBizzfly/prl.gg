@@ -65,10 +65,15 @@ const viaHost = (host: string) =>
     req.on("error", reject);
     req.end();
   });
-const st = await viaHost(`status.localhost:${port}`);
-ok(st.status === 200 && st.body.includes("System Status"), "subdomain: status.localhost serves the System Status page");
-const unknownSub = await viaHost(`nope.localhost:${port}`);
-ok(unknownSub.status === 200 && unknownSub.body.includes("Short Links."), "subdomain: unknown subdomain falls back to the homepage");
+// <sub>.localhost routing can only be exercised against a local server.
+if (["localhost", "127.0.0.1"].includes(new URL(base).hostname)) {
+  const st = await viaHost(`status.localhost:${port}`);
+  ok(st.status === 200 && st.body.includes("System Status"), "subdomain: status.localhost serves the System Status page");
+  const unknownSub = await viaHost(`nope.localhost:${port}`);
+  ok(unknownSub.status === 200 && unknownSub.body.includes("Short Links."), "subdomain: unknown subdomain falls back to the homepage");
+} else {
+  console.log("SKIP  subdomain routing checks (only testable against a local server)");
+}
 
 console.log(`\n${failed ? failed + " failed" : "all passed"}`);
 process.exit(failed ? 1 : 0);
