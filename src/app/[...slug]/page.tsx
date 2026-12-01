@@ -10,6 +10,7 @@ import { ComparisonTable } from "@/components/page/ComparisonTable";
 import { ContactForm } from "@/components/page/ContactForm";
 import { HeroMockup } from "@/components/page/HeroMockup";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { TypeText } from "@/components/ui/TypeText";
 
 
 export function generateStaticParams() {
@@ -81,7 +82,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
           <div className="mt-6 grid grid-cols-1 items-center gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
             <div className="min-w-0">
               <p className="eyebrow"><Icon className="size-3.5" aria-hidden /> {page.eyebrow}</p>
-              <h1 className="mt-4 text-[34px] font-extrabold leading-[1.08] sm:text-5xl lg:text-[52px]">{page.title}</h1>
+              <h1 className="mt-4 text-[34px] font-extrabold leading-[1.08] sm:text-5xl lg:text-[52px]"><TypeText text={page.title} /></h1>
               <p className="mt-4 text-lg leading-relaxed text-ink-500 sm:mt-5 sm:text-xl">{page.intro}</p>
               <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
                 {page.template === "contact" ? (
@@ -98,6 +99,23 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
           </div>
         </div>
       </section>
+
+      {page.template === "contact" && CONTACT_FORM_PAGES[page.slug] && (
+        <section className="border-b border-line bg-surface py-10 sm:py-16" aria-labelledby="contact-form-title">
+          <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="min-w-0">
+              <h2 id="contact-form-title" className="text-3xl font-extrabold sm:text-4xl"><TypeText text={"Send Us A Message"} /></h2>
+              <p className="mt-3 max-w-2xl text-ink-500">Tell us what you need and the right person will reply.</p>
+              <div className="mt-6"><ContactForm defaultTopic={CONTACT_FORM_PAGES[page.slug]} /></div>
+            </div>
+            <aside className="space-y-4">
+              <ContactCard icon={CalendarClock} title="Book A Call With Sales" body="Pick a time or meet now on Google Meet." href={site.links.bookCall} cta="Book A Call" />
+              <ContactCard icon={Rocket} title="Create An Account" body="Sign up and create your first Personal Redirect Link." href={site.links.signup} cta="Get Started" />
+              <ContactCard icon={LogIn} title="Already A Customer?" body="Log in and open Support to send a request and follow its status." href={site.links.login} cta="Log In" />
+            </aside>
+          </div>
+        </section>
+      )}
 
       {page.demo && (
         <section className="bg-offwhite py-10 sm:py-16" aria-label="Interactive preview">
@@ -138,22 +156,22 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
             </aside>
           </div>
         ) : page.template === "contact" ? (
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px]">
-            <div className="min-w-0 max-w-3xl">
+          CONTACT_FORM_PAGES[page.slug] ? (
+            <div className="max-w-3xl">
               {page.sections.map((s, i) => <ContentSection key={s.heading} s={s} index={i} />)}
             </div>
-            <aside className="space-y-4">
-              <ContactCard icon={CalendarClock} title="Book A Call With Sales" body="Pick a time or meet now on Google Meet." href={site.links.bookCall} cta="Book A Call" />
-              <ContactCard icon={Rocket} title="Create An Account" body="Sign up and create your first Personal Redirect Link." href={site.links.signup} cta="Get Started" />
-              <ContactCard icon={LogIn} title="Already A Customer?" body="Log in and open Support to send a request and follow its status." href={site.links.login} cta="Log In" />
-              {CONTACT_FORM_PAGES[page.slug] && (
-                <div className="pt-4">
-                  <h2 className="mb-3 text-lg font-extrabold">Or Send A Message</h2>
-                  <ContactForm defaultTopic={CONTACT_FORM_PAGES[page.slug]} />
-                </div>
-              )}
-            </aside>
-          </div>
+          ) : (
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px]">
+              <div className="min-w-0 max-w-3xl">
+                {page.sections.map((s, i) => <ContentSection key={s.heading} s={s} index={i} />)}
+              </div>
+              <aside className="space-y-4">
+                <ContactCard icon={CalendarClock} title="Book A Call With Sales" body="Pick a time or meet now on Google Meet." href={site.links.bookCall} cta="Book A Call" />
+                <ContactCard icon={Rocket} title="Create An Account" body="Sign up and create your first Personal Redirect Link." href={site.links.signup} cta="Get Started" />
+                <ContactCard icon={LogIn} title="Already A Customer?" body="Log in and open Support to send a request and follow its status." href={site.links.login} cta="Log In" />
+              </aside>
+            </div>
+          )
         ) : page.template === "legal" ? (
           <article className="mx-auto max-w-3xl">
             {page.sections.map((s, i) => <ContentSection key={s.heading} s={s} index={i} />)}
@@ -184,7 +202,7 @@ function ContactCard({ icon: I, title, body, href, cta }: { icon: typeof LogIn; 
     <div className="card flex gap-4 p-5">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><I className="size-5" aria-hidden /></span>
       <div>
-        <h2 className="text-base font-bold">{title}</h2>
+        <h2 className="text-base font-bold"><TypeText text={title} /></h2>
         <p className="mt-1 text-sm text-ink-500">{body}</p>
         <a href={href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline">{cta} <ArrowRight className="size-4" aria-hidden /></a>
       </div>

@@ -118,6 +118,13 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
               <kbd className="ml-2 rounded-md border border-line px-1.5 text-[11px] font-medium text-ink-500">/</kbd>
             </button>
             <ThemeToggle />
+            <Link
+              href="/contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+              className={`rounded-full px-3.5 py-2 text-sm font-semibold hover:text-emerald-700 ${pathname.startsWith("/contact") ? "text-emerald-700" : "text-ink-900"}`}
+            >
+              Contact
+            </Link>
             <a href={site.links.login} className="rounded-full px-4 py-2 text-sm font-semibold text-ink-900 hover:text-emerald-700">
               Login
             </a>
@@ -252,6 +259,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
           <div className="grid shrink-0 gap-2 border-t border-line p-4">
             <a href={site.links.signup} className="btn-primary" tabIndex={mobileOpen ? 0 : -1}>Get Started</a>
             <div className="grid grid-cols-2 gap-2">
+              <Link href="/contact" className="btn-ghost col-span-2" tabIndex={mobileOpen ? 0 : -1}>Contact</Link>
               <a href={site.links.login} className="btn-ghost" tabIndex={mobileOpen ? 0 : -1}>Login</a>
               <a href={site.links.bookCall} className="btn-ghost" tabIndex={mobileOpen ? 0 : -1}>Talk To Sales</a>
             </div>

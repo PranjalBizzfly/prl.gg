@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/page/blocks";
 import { ExploreDirectory } from "@/components/page/ExploreDirectory";
 import { getSearchGroups } from "@/lib/search-index";
+import { TypeText } from "@/components/ui/TypeText";
 
 export const metadata: Metadata = {
   title: "Explore Every Page",
@@ -20,7 +21,7 @@ export default function ExplorePage() {
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Explore", href: "/explore" }]} />
           <div className="mt-8 max-w-3xl">
             <p className="eyebrow">Directory</p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[56px]">Every Page, In One Place</h1>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[56px]"><TypeText text={"Every Page, In One Place"} /></h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-500">
               {total} pages across {groups.length} sections. Filter by section, or type to find a page by name.
             </p>

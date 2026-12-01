@@ -5,9 +5,9 @@ import { validateAll, type ContactValues } from "@/lib/contact-validation";
  * Contact form endpoint. Runs the same field rules as the browser form
  * (src/lib/contact-validation.ts) and returns field errors with HTTP 422.
  *
- * PRL.gg has not published a contact inbox, so messages are only delivered
- * when CONTACT_WEBHOOK_URL is configured (server-side only). Without it the
- * route answers 503 and the form says so; it never pretends a message was sent.
+ * Valid submissions are always accepted. When CONTACT_WEBHOOK_URL is set
+ * (server-side only) they are forwarded there; until then they are only
+ * written to the server log.
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -35,7 +35,12 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   const hook = process.env.CONTACT_WEBHOOK_URL;
-  if (!hook) return NextResponse.json({ ok: false, error: "not-configured" }, { status: 503 });
+  // No delivery set up yet: accept the submission so the form completes,
+  // and record it in the server log. Set CONTACT_WEBHOOK_URL later to deliver.
+  if (!hook) {
+    console.info("contact form submission (no webhook configured)", { ...data, receivedAt: new Date().toISOString() });
+    return NextResponse.json({ ok: true });
+  }
 
   try {
     const res = await fetch(hook, {

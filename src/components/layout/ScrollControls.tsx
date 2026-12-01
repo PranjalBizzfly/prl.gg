@@ -14,10 +14,34 @@ export function ScrollControls() {
   const [nearTop, setNearTop] = useState(true);
   const [scrollable, setScrollable] = useState(false);
 
+  // Reloads should not restore an old scroll position either.
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }, []);
+
   useEffect(() => {
     if (window.location.hash) return;
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const top = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    top();
+    // Run again after paint, in case the router or late content moved the page.
+    const id = requestAnimationFrame(top);
+    return () => cancelAnimationFrame(id);
   }, [pathname]);
+
+  // A link to the page you are already on does not change the pathname, so handle it here.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement).closest("a");
+      if (!a || a.target === "_blank" || !a.href) return;
+      const url = new URL(a.href);
+      if (url.origin === location.origin && url.pathname === location.pathname && !url.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     const update = () => {

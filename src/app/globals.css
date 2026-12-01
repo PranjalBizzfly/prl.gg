@@ -194,3 +194,116 @@
 
 /* Footer spans the full viewport width (not the page container). */
 @utility footer-x { @apply w-full px-4 sm:px-6 lg:px-10 2xl:px-16; }
+
+/* ───────────── Site-wide motion (driven by components/layout/SiteMotion.tsx) ───────────── */
+/* Scroll reveal: content hides only after JS marks the page motion-ready. */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), translate .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms),
+    scale .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), filter .8s ease var(--d, 0ms);
+}
+.motion-ready [data-reveal="fade"] { translate: 0 18px; }
+.motion-ready [data-reveal="rise"] { translate: 0 34px; filter: blur(6px); }
+.motion-ready [data-reveal="zoom"] { translate: 0 26px; scale: .94; }
+.motion-ready [data-reveal][data-in] { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+
+/* Section arrival: the whole section animates in first, then its contents
+   reveal in sequence (inner reveals wait for the section, plus a short beat). */
+.motion-ready [data-section] {
+  opacity: 0;
+  transition: opacity .7s ease, translate 1s cubic-bezier(.16,1,.3,1), scale 1s cubic-bezier(.16,1,.3,1), clip-path 1.1s cubic-bezier(.16,1,.3,1);
+}
+.motion-ready [data-section="lift"] { translate: 0 60px; clip-path: inset(8% 4% 0 4% round 32px); }
+.motion-ready [data-section="wipe"] { translate: -40px 0; clip-path: inset(0 100% 0 0); }
+.motion-ready [data-section="bloom"] { scale: .96; clip-path: inset(6% 6% 6% 6% round 40px); }
+/* "none" (not 0) so arrived sections don't trap sticky or fixed children. */
+.motion-ready [data-section][data-in] { opacity: 1; translate: none; scale: none; clip-path: none; }
+.motion-ready [data-section]:not([data-in]) [data-reveal] { opacity: 0; }
+.motion-ready [data-section][data-in] [data-reveal] { transition-delay: calc(var(--d, 0ms) + 220ms); }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-section] { opacity: 1; translate: none; scale: none; clip-path: none; transition: none; }
+}
+
+/* 3D tilt with a pointer-following glare */
+.motion-ready [data-tilt3d] {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .3s ease;
+}
+.motion-ready [data-tilt3d][data-tilting] {
+  transition: transform .08s linear, box-shadow .4s ease, border-color .3s ease;
+  box-shadow: 0 24px 50px -20px rgb(16 185 129 / .35);
+}
+.motion-ready [data-tilt3d]::after {
+  content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .14), transparent 45%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.motion-ready [data-tilt3d][data-tilting]::after { opacity: 1; }
+
+/* Hero parallax (--py is set on the first section while scrolling) */
+.motion-ready main > section:first-child img { translate: 0 calc(var(--py, 0px) * -0.5); }
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 3px;
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+  background: linear-gradient(90deg, #10b981, #34d399, #f5c542);
+}
+
+/* Buttons: lift, light sweep, arrow nudge */
+.motion-ready .btn { position: relative; overflow: hidden; isolation: isolate; }
+.motion-ready .btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .35) 50%, transparent 70%);
+  translate: -120% 0; transition: translate .7s ease;
+}
+.motion-ready .btn:hover::before { translate: 120% 0; }
+.motion-ready .btn:hover { translate: 0 -2px; }
+.motion-ready .btn svg { transition: translate .3s ease; }
+.motion-ready .btn:hover svg { translate: 3px 0; }
+
+/* Icons inside cards pop on hover */
+.motion-ready .card svg, .motion-ready footer li > a.flex svg { transition: scale .35s cubic-bezier(.3,1.6,.5,1), rotate .35s ease; }
+.motion-ready .card:hover svg, .motion-ready footer li > a.flex:hover svg { scale: 1.15; rotate: -6deg; }
+
+/* Floating badges, flowing brand gradient */
+.motion-ready .eyebrow, .motion-ready footer > div:first-child > span { animation: motion-float 4s ease-in-out infinite; }
+.motion-ready .text-brand, .motion-ready .bg-brand { background-size: 200% 100%; animation: motion-flow 6s ease-in-out infinite; }
+
+/* Footer link nudge */
+.motion-ready footer a:not(.btn) { transition: color .25s ease, translate .25s ease; }
+.motion-ready footer nav li a:hover { translate: 4px 0; }
+
+@keyframes motion-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes motion-flow { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+
+/* Typing animation for headings (src/components/ui/TypeText.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  /* Before typing starts (JS on only): hide; reveal after 4s if the script never runs. */
+  .tw-js [data-typing][data-state="idle"] > :first-child {
+    opacity: 0;
+    animation: tw-fallback 0s linear 4s forwards;
+  }
+  /* While typing, the full text keeps the size but stays transparent. */
+  [data-typing][data-state="typing"] > :first-child {
+    opacity: 0;
+  }
+}
+@keyframes tw-fallback {
+  to { opacity: 1; }
+}
+.tw-caret {
+  display: inline-block;
+  width: 0.08em;
+  min-width: 2px;
+  height: 0.85em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: var(--c-gold-500);
+  animation: tw-blink 0.8s step-end infinite;
+}
+@keyframes tw-blink {
+  50% { opacity: 0; }
+}

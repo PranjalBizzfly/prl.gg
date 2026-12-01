@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollControls } from "@/components/layout/ScrollControls";
+import { SiteMotion } from "@/components/layout/SiteMotion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { themeInitScript } from "@/lib/theme";
 import { site } from "@/lib/site";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="flex-1">{children}</main>
         <Footer />
         <ScrollControls />
+        <SiteMotion />
       </body>
     </html>
   );

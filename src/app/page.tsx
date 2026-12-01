@@ -15,6 +15,7 @@ import { QrDemo } from "@/components/demos/QrDemo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { linkLabel } from "@/lib/page-names";
 import { toTitleCase } from "@/lib/text";
+import { TypeText } from "@/components/ui/TypeText";
 
 export const metadata: Metadata = {
   title: { absolute: "PRL.gg | Personal Redirect Link: Smart URL Shortener" },
@@ -86,7 +87,9 @@ export default function Home() {
           <div>
             <p className="eyebrow"><Link2 className="size-3.5" aria-hidden /> Personal Redirect Link: the link control layer</p>
             <h1 className="mt-5 text-[40px] font-extrabold leading-[1.04] sm:text-6xl lg:text-[66px]">
-              Short Links.<br /><span className="text-brand">Smarter Redirects.</span><br />Total Control.
+              <TypeText text="Short Links." />
+              <TypeText text="Smarter Redirects." className="text-brand" delay={750} />
+              <TypeText text="Total Control." delay={1700} />
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-500 sm:text-xl">
               <strong className="font-semibold text-ink-900">Turn long URLs into powerful, trackable, customizable links.</strong> PRL.gg is your personal link management platform for short, branded, secure and trackable redirect links.
@@ -122,7 +125,7 @@ export default function Home() {
             {CAPABILITIES.map((c) => (
               <Link key={c.title} href={c.href} className="card group p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-[var(--shadow-lift)]">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><c.icon className="size-5" aria-hidden /></span>
-                <h3 className="mt-5 text-lg font-bold group-hover:text-emerald-700">{linkLabel(c.href, c.title)}</h3>
+                <h3 className="mt-5 text-lg font-bold group-hover:text-emerald-700"><TypeText text={linkLabel(c.href, c.title)} /></h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{c.body}</p>
               </Link>
             ))}
@@ -142,13 +145,13 @@ export default function Home() {
       <section className="bg-forest-950 py-14 text-white sm:py-20 lg:py-24">
         <div className="container-x">
           <p className="eyebrow !border-white/10 !bg-white/5 !text-gold-400">Security &amp; governance</p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-extrabold !text-white sm:text-4xl">Your Links. Your Rules.</h2>
+          <h2 className="mt-3 max-w-2xl text-3xl font-extrabold !text-white sm:text-4xl"><TypeText text={"Your Links. Your Rules."} /></h2>
           <p className="mt-4 max-w-2xl text-lg text-mist/75">A redirect is a doorway into your brand. PRL.gg gives you the locks, the timers and the access list that doorway deserves.</p>
           <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             {SECURITY.map((s) => (
               <div key={s.title} className="rounded-[var(--radius-card)] border border-white/10 bg-white/[0.03] p-6">
                 <s.icon className="size-6 text-gold-400" aria-hidden />
-                <h3 className="mt-4 text-lg font-bold !text-white">{toTitleCase(s.title)}</h3>
+                <h3 className="mt-4 text-lg font-bold !text-white"><TypeText text={toTitleCase(s.title)} /></h3>
                 <p className="mt-1.5 text-sm text-mist/70">{s.body}</p>
               </div>
             ))}
@@ -165,7 +168,7 @@ export default function Home() {
             {USE_CASES.map((u) => (
               <Link key={u.title} href={u.href} className="card group p-6 transition hover:border-emerald-500">
                 <u.icon className="size-6 text-emerald-600" aria-hidden />
-                <h3 className="mt-4 text-lg font-bold group-hover:text-emerald-700">{linkLabel(u.href, u.title)}</h3>
+                <h3 className="mt-4 text-lg font-bold group-hover:text-emerald-700"><TypeText text={linkLabel(u.href, u.title)} /></h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{u.body}</p>
               </Link>
             ))}
@@ -181,7 +184,7 @@ export default function Home() {
             {STEPS.map((s, i) => (
               <li key={s.title} className="relative rounded-[var(--radius-card)] border border-line bg-offwhite p-6">
                 <span className="font-mono text-sm font-bold text-gold-600">0{i + 1}</span>
-                <h3 className="mt-3 text-lg font-bold">{toTitleCase(s.title)}</h3>
+                <h3 className="mt-3 text-lg font-bold"><TypeText text={toTitleCase(s.title)} /></h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-500">{s.body}</p>
               </li>
             ))}
@@ -210,7 +213,7 @@ export default function Home() {
             </dl>
           </div>
           <div>
-            <h3 className="mb-4 text-xl font-extrabold">From Simple Links To Smart Links</h3>
+            <h3 className="mb-4 text-xl font-extrabold"><TypeText text={"From Simple Links To Smart Links"} /></h3>
             <ComparisonTable />
           </div>
         </div>
@@ -253,7 +256,7 @@ function Feature({ id, eyebrow, title, body, points, href, cta, demo, flip }: { 
       <div className="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div className={flip ? "lg:order-2" : ""}>
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{toTitleCase(title)}</h2>
+          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl"><TypeText text={toTitleCase(title)} /></h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-500">{body}</p>
           <ul className="mt-6 space-y-3">
             {points.map((p) => (
