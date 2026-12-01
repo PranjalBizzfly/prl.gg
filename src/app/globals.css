@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * PRL.gg colour system — derived from the logo.
+ *
+ *   Logo gradient:  antique gold #c19f37 → olive #7f8a3a → forest green #17693f
+ *   Wordmark:       deep forest #072018
+ *
+ * Every colour is a CSS variable that switches between the light ("ivory &
+ * forest") and dark ("forest night & gold") themes. Utilities such as
+ * bg-surface or text-ink-900 therefore adapt automatically.
+ * See docs/design-system.md.
+ */
+:root {
+  color-scheme: light;
+  /* Canvas & surfaces */
+  --c-bg: #f7f5ef;            /* warm ivory page */
+  --c-surface: #ffffff;       /* cards, inputs */
+  --c-surface-2: #f0ede4;     /* muted panels, table heads */
+  --c-line: #e3e0d5;
+  --c-line-soft: #eeebe2;
+  /* Text */
+  --c-ink-900: #0b1712;
+  --c-ink-700: #27342e;
+  --c-ink-500: #56655d;
+  --c-ink-400: #7b887f;
+  /* Forest (wordmark family) — dark bands, primary actions */
+  --c-forest-950: #04150f;
+  --c-forest-900: #072018;
+  --c-forest-800: #0b2e22;
+  --c-forest-700: #0f3f2f;
+  /* Green (logo end) — links, icons, success */
+  --c-emerald-700: #0f5a35;
+  --c-emerald-600: #17693f;
+  --c-emerald-500: #1f8a55;
+  --c-emerald-400: #3fbf83;
+  --c-emerald-100: #d8ede0;
+  --c-emerald-50: #edf6f0;
+  /* Olive (logo middle) */
+  --c-olive-500: #7f8a3a;
+  /* Gold (logo start) — accents, highlights */
+  --c-gold-700: #7d6318;
+  --c-gold-600: #a3822a;
+  --c-gold-500: #c19f37;
+  --c-gold-400: #d9bd66;
+  --c-gold-100: #f4ebd2;
+  /* Status */
+  --c-danger: #b42318;
+  /* Actions */
+  --c-primary: #072018;
+  --c-primary-hover: #0f3f2f;
+  --c-primary-fg: #ffffff;
+  /* Signature gradient (the logo) */
+  --g-brand: linear-gradient(100deg, #c19f37 0%, #7f8a3a 42%, #17693f 100%);
+  /* Elevation */
+  --sh-soft: 0 1px 2px #0b17120a, 0 12px 32px -14px #0b17121f;
+  --sh-lift: 0 30px 70px -30px #07201866, 0 10px 24px -14px #07201833;
+  --grid-line: #ebe8de;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #06110d;            /* forest night */
+  --c-surface: #0c1a14;
+  --c-surface-2: #11231b;
+  --c-line: #ffffff17;
+  --c-line-soft: #ffffff0d;
+  --c-ink-900: #eef4f0;
+  --c-ink-700: #c3d1c9;
+  --c-ink-500: #93a69b;
+  --c-ink-400: #71857a;
+  --c-forest-950: #030b08;
+  --c-forest-900: #0d241b;    /* lifted so dark bands read against the canvas */
+  --c-forest-800: #123024;
+  --c-forest-700: #19402f;
+  --c-emerald-700: #7fdcac;   /* links/labels need light tints on dark */
+  --c-emerald-600: #4fc98d;
+  --c-emerald-500: #35a873;
+  --c-emerald-400: #8be3b6;
+  --c-emerald-100: #4fc98d2e;
+  --c-emerald-50: #4fc98d17;
+  --c-olive-500: #a3ae55;
+  --c-gold-700: #e6cb78;
+  --c-gold-600: #d8b85a;
+  --c-gold-500: #cfac45;
+  --c-gold-400: #e3c770;
+  --c-gold-100: #cfac4524;
+  --c-danger: #f97066;
+  --c-primary: #e9f0ea;       /* inverted, ivory button on forest night */
+  --c-primary-hover: #ffffff;
+  --c-primary-fg: #072018;
+  --g-brand: linear-gradient(100deg, #dcc06a 0%, #a8b35a 42%, #4fc98d 100%);
+  --sh-soft: 0 1px 2px #0000004d, 0 14px 34px -14px #00000099;
+  --sh-lift: 0 30px 70px -28px #000000b3, 0 0 0 1px #ffffff12;
+  --grid-line: #ffffff0a;
+}
+
+@theme inline {
+  --color-offwhite: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-line-soft: var(--c-line-soft);
+  --color-ink-900: var(--c-ink-900);
+  --color-ink-700: var(--c-ink-700);
+  --color-ink-500: var(--c-ink-500);
+  --color-ink-400: var(--c-ink-400);
+  --color-forest-950: var(--c-forest-950);
+  --color-forest-900: var(--c-forest-900);
+  --color-forest-800: var(--c-forest-800);
+  --color-forest-700: var(--c-forest-700);
+  --color-emerald-700: var(--c-emerald-700);
+  --color-emerald-600: var(--c-emerald-600);
+  --color-emerald-500: var(--c-emerald-500);
+  --color-emerald-400: var(--c-emerald-400);
+  --color-emerald-100: var(--c-emerald-100);
+  --color-emerald-50: var(--c-emerald-50);
+  --color-olive-500: var(--c-olive-500);
+  --color-gold-700: var(--c-gold-700);
+  --color-gold-600: var(--c-gold-600);
+  --color-gold-500: var(--c-gold-500);
+  --color-gold-400: var(--c-gold-400);
+  --color-gold-100: var(--c-gold-100);
+  --color-danger: var(--c-danger);
+  /* Theme-stable text for forest bands (footer, CTA, security): readable in both themes. */
+  --color-mist: #d7e8de;
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-primary-fg: var(--c-primary-fg);
+
+  --font-display: var(--font-manrope), "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 22px;
+  --shadow-soft: var(--sh-soft);
+  --shadow-lift: var(--sh-lift);
+  --ease-brand: cubic-bezier(0.22, 0.68, 0.32, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-offwhite);
+    color: var(--color-ink-700);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body { transition: background-color 0.25s var(--ease-brand), color 0.25s var(--ease-brand); }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-900);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1564px] px-4 sm:px-6 lg:px-8; }
+@utility eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-700 uppercase; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200 ease-[var(--ease-brand)] disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-primary text-primary-fg shadow-[var(--shadow-soft)] hover:bg-primary-hover; }
+@utility btn-gold { @apply btn bg-gold-500 text-[#06110d] hover:bg-gold-400; }
+@utility btn-ghost { @apply btn border border-line bg-surface text-ink-900 hover:border-emerald-500 hover:text-emerald-700; }
+@utility card { @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-soft)]; }
+@utility field { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100; }
+@utility label { @apply mb-1.5 block text-xs font-semibold text-ink-700; }
+@utility grid-bg {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+/* The logo's gold → olive → green gradient, used sparingly as a signature accent. */
+@utility bg-brand { background-image: var(--g-brand); }
+@utility text-brand {
+  background-image: var(--g-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.prose-prl p { margin-bottom: 1rem; line-height: 1.7; color: var(--color-ink-700); }
