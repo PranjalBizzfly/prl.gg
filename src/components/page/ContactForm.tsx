@@ -7,6 +7,12 @@ import { DEFAULT_COUNTRY } from "@/lib/countries";
 import { FIELD_ORDER, validateAll, validateField, type ContactField, type ContactValues } from "@/lib/contact-validation";
 import { CountrySelect } from "./CountrySelect";
 
+declare global {
+  interface Window {
+    salesforgeTracking?: () => { page: { url: string; title: string }; utm: Record<string, string> };
+  }
+}
+
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string; offline?: boolean };
 type Errors = Partial<Record<ContactField, string>>;
 
@@ -72,7 +78,7 @@ export function ContactForm({ defaultTopic = "sales" }: { defaultTopic?: string 
     setStatus({ kind: "sending" });
     try {
       const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
-      const res = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...trimmed, website }) });
+      const res = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...trimmed, website, ...(window.salesforgeTracking?.() ?? {}) }) });
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.ok) return setStatus({ kind: "sent" });
       if (res.status === 422 && json.errors) {

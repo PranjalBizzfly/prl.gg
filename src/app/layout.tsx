@@ -33,12 +33,16 @@ export const viewport: Viewport = {
   ],
 };
 
+const salesforgeTrackingScript = `(function(){var K="sf_utm",keys=["source","medium","campaign","term","content"];function t(u){return{page:{url:location.href,title:document.title},utm:u}}try{var s=sessionStorage.getItem(K);if(!s){var q=new URLSearchParams(location.search),u={};keys.forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,200)});s=JSON.stringify(u);sessionStorage.setItem(K,s)}window.salesforgeTracking=function(){return t(JSON.parse(sessionStorage.getItem(K)||"{}"))}}catch(e){window.salesforgeTracking=function(){return t({})}}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="light" className={`${manrope.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         {/* Applies the saved or system theme before first paint (no flash). */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Keeps the first landing page's utm_* values and exposes window.salesforgeTracking() for the contact form. */}
+        <script dangerouslySetInnerHTML={{ __html: salesforgeTrackingScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="sr-only rounded-full bg-forest-900 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">

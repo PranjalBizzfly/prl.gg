@@ -1,13 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { validateAll, type ContactValues } from "@/lib/contact-validation";
+import { countryByIso } from "@/lib/countries";
+import { sendLeadToSalesforge, type LeadContext } from "@/lib/salesforge";
 
 /**
  * Contact form endpoint. Runs the same field rules as the browser form
  * (src/lib/contact-validation.ts) and returns field errors with HTTP 422.
- *
- * Valid submissions are always accepted. When CONTACT_WEBHOOK_URL is set
- * (server-side only) they are forwarded there; until then they are only
- * written to the server log.
+ * Valid submissions are sent to Salesforge after the response (src/lib/salesforge.ts).
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -34,25 +33,20 @@ export async function POST(req: Request) {
   const errors = validateAll(data);
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
-  const hook = process.env.CONTACT_WEBHOOK_URL;
-  // No delivery set up yet: accept the submission so the form completes,
-  // and record it in the server log. Set CONTACT_WEBHOOK_URL later to deliver.
-  if (!hook) {
-    console.info("contact form submission (no webhook configured)", { ...data, receivedAt: new Date().toISOString() });
-    return NextResponse.json({ ok: true });
-  }
+  // Respond first, then send to Salesforge in the background (never blocks the visitor).
+  const dial = countryByIso(data.country)?.dial ?? "";
+  const ctx = readContext(body);
+  after(() => sendLeadToSalesforge("contact", { ...data, phone: dial ? `+${dial}${data.phone}` : data.phone }, ctx));
+  return NextResponse.json({ ok: true });
+}
 
-  try {
-    const res = await fetch(hook, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...data, source: "prl.gg website", receivedAt: new Date().toISOString() }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error("contact webhook failed", err);
-    return NextResponse.json({ ok: false, error: "delivery-failed" }, { status: 502 });
-  }
+function readContext(body: Record<string, unknown>): LeadContext {
+  const obj = (v: unknown) => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});
+  const s = (v: unknown) => (typeof v === "string" ? v : undefined);
+  const page = obj(body.page);
+  const utm = obj(body.utm);
+  return {
+    page: { url: s(page.url), title: s(page.title) },
+    utm: { source: s(utm.source), medium: s(utm.medium), campaign: s(utm.campaign), term: s(utm.term), content: s(utm.content) },
+  };
 }
