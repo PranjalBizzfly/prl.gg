@@ -78,7 +78,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
         <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[74px]">
           <Logo />
 
-          <nav aria-label="Primary" className="hidden xl:block">
+          <nav aria-label="Primary" className="hidden min-[1360px]:block">
             <ul className="flex items-center gap-0.5">
               {primaryNav.map((item) => {
                 const highlighted = current === item.label;
@@ -86,7 +86,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
                   <li key={item.label}>
                     <button
                       type="button"
-                      className={`relative flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition hover:text-ink-900 ${highlighted ? "bg-emerald-50 text-emerald-700" : openMenu === item.label ? "text-ink-900" : "text-ink-700"}`}
+                      className={`relative flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium transition hover:text-ink-900 2xl:px-3.5 ${highlighted ? "bg-emerald-50 text-emerald-700" : openMenu === item.label ? "text-ink-900" : "text-ink-700"}`}
                       aria-expanded={openMenu === item.label}
                       aria-controls="mega-menu"
                       data-active={highlighted || undefined}
@@ -100,7 +100,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className={`rounded-full px-3.5 py-2 text-sm font-medium hover:text-ink-900 ${highlighted ? "bg-emerald-50 text-emerald-700" : "text-ink-700"}`}
+                      className={`rounded-full px-2.5 py-2 text-sm font-medium hover:text-ink-900 2xl:px-3.5 ${highlighted ? "bg-emerald-50 text-emerald-700" : "text-ink-700"}`}
                       aria-current={pathname === item.href ? "page" : undefined}
                       data-active={highlighted || undefined}
                     >
@@ -112,28 +112,28 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
             </ul>
           </nav>
 
-          <div className="hidden items-center gap-2 xl:flex">
+          <div className="hidden items-center gap-2 min-[1360px]:flex">
             <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search the site" className="flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-sm font-semibold text-ink-900 hover:border-emerald-500">
-              <Search className="size-4" aria-hidden /> Search
-              <kbd className="ml-2 rounded-md border border-line px-1.5 text-[11px] font-medium text-ink-500">/</kbd>
+              <Search className="size-4" aria-hidden /> <span className="hidden 2xl:inline">Search</span>
+              <kbd className="ml-2 hidden rounded-md border border-line px-1.5 text-[11px] font-medium text-ink-500 2xl:inline">/</kbd>
             </button>
             <ThemeToggle />
             <Link
               href="/contact"
               aria-current={pathname === "/contact" ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-sm font-semibold hover:text-emerald-700 ${pathname.startsWith("/contact") ? "text-emerald-700" : "text-ink-900"}`}
+              className={`rounded-full px-2.5 py-2 text-sm font-semibold hover:text-emerald-700 2xl:px-3.5 ${pathname.startsWith("/contact") ? "text-emerald-700" : "text-ink-900"}`}
             >
               Contact
             </Link>
-            <a href={site.links.login} className="rounded-full px-4 py-2 text-sm font-semibold text-ink-900 hover:text-emerald-700">
+            <a href={site.links.login} className="rounded-full px-2.5 py-2 text-sm font-semibold text-ink-900 hover:text-emerald-700 2xl:px-4">
               Login
             </a>
-            <a href={site.links.signup} className="btn-primary !py-2.5">
+            <a href={site.links.signup} className="btn-primary !py-2.5 whitespace-nowrap">
               Get Started
             </a>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 xl:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 min-[1360px]:hidden">
             <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search the site" className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-surface text-ink-900">
               <Search className="size-5" aria-hidden />
             </button>
@@ -153,7 +153,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
 
         {/* Desktop mega-menu */}
         {activeMenu && (
-          <div id="mega-menu" className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[var(--shadow-lift)] xl:block">
+          <div id="mega-menu" className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[var(--shadow-lift)] min-[1360px]:block">
             <div className="container-x grid gap-8 py-8" style={{ gridTemplateColumns: `repeat(${activeMenu.columns.length}, minmax(0,1fr))${activeMenu.feature ? " 260px" : ""}` }}>
               {activeMenu.columns.map((col) => (
                 <div key={col.heading}>
@@ -162,7 +162,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
                     {col.items.map((i) => (
                       <li key={i.href}>
                         <Link href={i.href} className={`block rounded-xl px-3 py-2 transition hover:bg-emerald-50 ${pathname === i.href ? "bg-emerald-50" : ""}`}>
-                          <span className="block text-sm font-semibold text-ink-900">{linkLabel(i.href, i.label)}</span>
+                          <span className="block text-sm font-semibold text-ink-900">{linkLabel(i.href, i.label, col.heading)}</span>
                           {i.description && <span className="block text-xs text-ink-500">{i.description}</span>}
                         </Link>
                       </li>
@@ -191,7 +191,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
       {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} groups={searchGroups} startHere={startHere} />}
 
       {/* Mobile side drawer with dimmed backdrop (outside <header>: its backdrop blur would trap fixed positioning) */}
-      <div className={`fixed inset-0 z-[60] overflow-hidden xl:hidden ${mobileOpen ? "" : "pointer-events-none invisible"}`} aria-hidden={!mobileOpen}>
+      <div className={`fixed inset-0 z-[60] overflow-hidden min-[1360px]:hidden ${mobileOpen ? "" : "pointer-events-none invisible"}`} aria-hidden={!mobileOpen}>
         <button
           type="button"
           tabIndex={-1}
@@ -236,7 +236,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
                               {col.items.map((i) => (
                                 <li key={i.href}>
                                   <Link href={i.href} className={`block rounded-lg py-1.5 text-sm hover:text-emerald-700 ${pathname === i.href ? "font-semibold text-emerald-700" : "text-ink-700"}`}>
-                                    {linkLabel(i.href, i.label)}
+                                    {linkLabel(i.href, i.label, col.heading)}
                                   </Link>
                                 </li>
                               ))}

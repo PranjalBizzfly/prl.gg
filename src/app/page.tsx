@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, BarChart3, Ban, Bolt, Briefcase,  Code2, Copy, FolderKanban, Globe, Layers, Link2, Lock,
+  ArrowRight, BadgeCheck, BarChart3, Ban, Bolt, Briefcase,  Code2, FolderKanban, Globe, Layers, Link2, Lock,
   Megaphone, Repeat, Share2, ShieldCheck, ShoppingBag, Sparkles, Tags, Timer, Upload, Users, QrCode, Ticket, Home as HomeIcon,
 } from "lucide-react";
 import { site } from "@/lib/site";
-import { CtaBand, FaqList, SectionHeading } from "@/components/page/blocks";
+import { BulkStack, UseCaseCoverflow } from "@/components/ui/Showcase3DExtra";
+import { AccessGate, CampaignMap, EcosystemOrbit, FinalCta } from "@/components/ui/Showcase3DMore";
+import { FaqList, SectionHeading } from "@/components/page/blocks";
 import { ComparisonTable } from "@/components/page/ComparisonTable";
 import { ShortenerDemo } from "@/components/demos/ShortenerDemo";
 import { AnalyticsDemo } from "@/components/demos/AnalyticsDemo";
@@ -18,8 +20,10 @@ import { toTitleCase } from "@/lib/text";
 import { TypeText } from "@/components/ui/TypeText";
 import QRCode from "qrcode";
 import { Hero3D } from "@/components/ui/Hero3D";
+import { CapabilityBento } from "@/components/ui/CapabilityBento";
 import { SecurityCube } from "@/components/ui/SecurityCube";
 import { StepsShowcase } from "@/components/ui/StepsShowcase";
+import { CommandCenter, LinkTransform, QrStudio } from "@/components/ui/Showcase3D";
 
 export const metadata: Metadata = {
   title: { absolute: "PRL.gg | Personal Redirect Link: Smart URL Shortener" },
@@ -135,38 +139,43 @@ export default async function Home() {
       <section id="features" className="py-14 sm:py-20 lg:py-24">
         <div className="container-x">
           <SectionHeading eyebrow="Platform capabilities" title="Everything you need to control your links" intro="Create, manage, protect, track and share every link, from a single short URL to an entire multi-channel campaign." />
-          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-            {CAPABILITIES.map((c, i) => {
-              const hero = i === 0;
-              const wide = i === 5;
-              return (
-                <Link
-                  key={c.title}
-                  href={c.href}
-                  className={`card bento group p-6 transition duration-300 hover:border-emerald-500 hover:shadow-[var(--shadow-lift)] ${hero ? "lg:col-span-2 lg:row-span-2 lg:p-9" : ""} ${wide ? "lg:col-span-2" : ""}`}
-                >
-                  <span className={`flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition duration-300 group-hover:scale-110 group-hover:-rotate-6 ${hero ? "size-14" : "size-11"}`}><c.icon className={hero ? "size-7" : "size-5"} aria-hidden /></span>
-                  <h3 className={`mt-5 font-bold group-hover:text-emerald-700 ${hero ? "text-3xl" : "text-lg"}`}><TypeText text={linkLabel(c.href, c.title)} /></h3>
-                  <p className={`mt-2 leading-relaxed text-ink-500 ${hero ? "max-w-md text-lg" : "text-[15px]"}`}>{c.body}</p>
-                  {hero && (
-                    <div className="mt-8 space-y-3 font-mono text-xs sm:text-sm" aria-hidden>
-                      <div className="truncate rounded-xl border border-line bg-offwhite/70 px-4 py-3 text-ink-400 line-through decoration-ink-400/50">https://example.com/marketing/campaign/summer-sale?utm_source=…</div>
-                      <div className="flex items-center justify-between rounded-xl bg-forest-950 px-4 py-3.5 text-white shadow-lg transition duration-300 group-hover:-translate-y-1">
-                        <span className="font-bold">PRL.gg/<span className="text-gold-400">summer</span></span>
-                        <ArrowRight className="size-4 text-gold-400" />
-                      </div>
-                    </div>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
+          <div><CapabilityBento qrSvg={qrSvg} items={CAPABILITIES.map((c) => ({ title: c.title, label: linkLabel(c.href, c.title), body: c.body, href: c.href }))} /></div>
           <p className="mt-8"><Link href="/features" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel("/features", "Features")} <ArrowRight className="size-4" aria-hidden /></Link></p>
         </div>
       </section>
 
       {/* Closer look */}
-      <Feature id="create" eyebrow="Create" title="Turn any URL into a powerful short link" body="Paste a long, parameter-heavy URL and get back something short enough for a bio, a billboard or a WhatsApp message, with your own slug on the end." points={["Custom slugs beat random characters every time.", "Every link gets a QR code the moment it exists.", "People can see where a branded link goes before they tap it."]} href="/features/url-shortening" cta="Explore URL Shortening" demo={<ShortenerDemo />} />
+      {/* Interactive storytelling: transformation, analytics command center, QR studio */}
+      <section aria-labelledby="story-title" className="relative overflow-hidden bg-forest-950 py-12 text-white sm:py-24">
+        <div className="aurora opacity-60" aria-hidden />
+        <div className="container-x relative space-y-14 sm:space-y-32">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="eyebrow">The transformation</p>
+              <h2 id="story-title" className="mt-3 text-3xl font-extrabold !text-white sm:text-5xl">From a wall of parameters to one clean link.</h2>
+              <p className="mt-4 text-lg text-mist/75">Watch a campaign URL collapse into a short Personal Redirect Link. The tracking stays, the clutter goes.</p>
+            </div>
+            <LinkTransform />
+          </div>
+          <div>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow">Analytics command center</p>
+              <h2 className="mt-3 text-3xl font-extrabold !text-white sm:text-5xl">Every click, in one live view.</h2>
+              <p className="mt-4 text-lg text-mist/75">Sources, countries and clicks as they happen, layered in one dashboard.</p>
+            </div>
+            <CommandCenter />
+          </div>
+          <div>
+            <div className="mb-10 max-w-2xl">
+              <p className="eyebrow">QR studio</p>
+              <h2 className="mt-3 text-3xl font-extrabold !text-white sm:text-5xl">Print once. Redirect forever.</h2>
+            </div>
+            <QrStudio qrSvg={qrSvg} />
+          </div>
+        </div>
+      </section>
+
+      <Feature id="create"eyebrow="Create" title="Turn any URL into a powerful short link" body="Paste a long, parameter-heavy URL and get back something short enough for a bio, a billboard or a WhatsApp message, with your own slug on the end." points={["Custom slugs beat random characters every time.", "Every link gets a QR code the moment it exists.", "People can see where a branded link goes before they tap it."]} href="/features/url-shortening" cta="Explore URL Shortening" demo={<ShortenerDemo />} />
       <Feature id="analytics" eyebrow="Measure" title="Know what happens after every click" body="A short link is only half the story. PRL.gg records the other half: who clicked, from where, on what, and how it changed over time." points={["Sources and referrers show whether traffic came from Instagram, email or a partner site.", "Devices and browsers tell you which audience you actually have.", "Unique visitors separate genuine reach from repeat taps."]} href="/features/link-analytics" cta="See Link Analytics" demo={<AnalyticsDemo />} flip />
       <Feature id="security" eyebrow="Control" title="Links that expire, lock and switch off" body="Time-boxed offers shouldn't outlive the offer, and some links aren't for everyone. Give a link a deadline or a password, and keep it fully tracked." points={["Pick an expiry date and the redirect stops when the window closes.", "Change the password or disable the link in a click.", "Protected links keep reporting clicks and sources."]} href="/features/link-security" cta="Explore Security Controls" demo={<ProtectionDemo />} />
       <Feature id="utm" eyebrow="Campaigns" title="Build trackable campaign links in seconds" body="Give every channel its own slug and its own UTM set, then read the whole campaign as one number, without exporting a spreadsheet." points={["Consistent parameters, with no mistyped values breaking reports.", "A source check warns when a link's source doesn't match its URL.", "Credit links to referrers, affiliates and coupons."]} href="/tools/utm-builder" cta="UTM Builder" demo={<UtmBuilder />} flip />
@@ -191,7 +200,29 @@ export default async function Home() {
               ))}
             </div>
           </div>
+          <div className="mt-12"><AccessGate /></div>
           <Link href="/features/link-security" className="btn-gold mt-10">{linkLabel("/features/link-security", "Link Security")} <ArrowRight className="size-4" aria-hidden /></Link>
+        </div>
+      </section>
+
+      {/* Campaign intelligence + ecosystem */}
+      <section aria-labelledby="campaign-title" className="relative overflow-hidden bg-forest-950 py-12 text-white sm:py-24">
+        <div className="container-x relative space-y-14 sm:space-y-32">
+          <div>
+            <div className="mb-10 max-w-2xl">
+              <p className="eyebrow">Campaign intelligence</p>
+              <h2 id="campaign-title" className="mt-3 text-3xl font-extrabold !text-white sm:text-5xl">One campaign. Every channel. One answer.</h2>
+              <p className="mt-4 text-lg text-mist/75">Give each channel its own short link, then read the campaign as one number or one channel at a time.</p>
+            </div>
+            <CampaignMap />
+          </div>
+          <div>
+            <div className="mb-10 max-w-2xl">
+              <p className="eyebrow">The ecosystem</p>
+              <h2 className="mt-3 text-3xl font-extrabold !text-white sm:text-5xl">Everything orbits your link.</h2>
+            </div>
+            <EcosystemOrbit items={CAPABILITIES.slice(0, 8).map((c) => ({ title: toTitleCase(c.title), href: c.href, body: c.body }))} />
+          </div>
         </div>
       </section>
 
@@ -199,15 +230,7 @@ export default async function Home() {
       <section id="use-cases" className="py-14 sm:py-20 lg:py-24">
         <div className="container-x">
           <SectionHeading eyebrow="Use cases" title="One platform, many kinds of work" intro="Anyone who shares links for a living gets the same thing from PRL.gg: control before the click, and clarity after it." />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {USE_CASES.map((u) => (
-              <Link key={u.title} href={u.href} className="card group p-6 transition hover:border-emerald-500">
-                <u.icon className="size-6 text-emerald-600" aria-hidden />
-                <h3 className="mt-4 text-lg font-bold group-hover:text-emerald-700"><TypeText text={linkLabel(u.href, u.title)} /></h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{u.body}</p>
-              </Link>
-            ))}
-          </div>
+          <UseCaseCoverflow items={USE_CASES.map((u) => ({ title: linkLabel(u.href, u.title), body: u.body, href: u.href }))} />
         </div>
       </section>
 
@@ -256,14 +279,7 @@ export default async function Home() {
               <Link href="/bulk-and-api-enquiries" className="btn-ghost">{linkLabel("/bulk-and-api-enquiries", "Bulk And API Enquiries")}</Link>
             </div>
           </div>
-          <div className="card grid min-w-0 grid-cols-1 gap-3 p-4 font-mono text-sm sm:p-6">
-            {["summer-ig · Summer · instagram", "summer-wa · Summer · whatsapp", "expo · Expo · email", "launch-qr · Launch · qr"].map((r) => (
-              <div key={r} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-line-soft bg-offwhite px-3 py-3 sm:px-4">
-                <span className="truncate">PRL.gg/{r}</span><Copy className="size-4 shrink-0 text-ink-400" aria-hidden />
-              </div>
-            ))}
-            <p className="font-sans text-xs text-ink-500">Illustrative rows</p>
-          </div>
+          <BulkStack />
         </div>
       </section>
 
@@ -272,7 +288,7 @@ export default async function Home() {
         <p className="pb-8 text-center"><Link href="/resources/faq" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">View All FAQs <ArrowRight className="size-4" aria-hidden /></Link></p>
       </section>
 
-      <CtaBand />
+      <FinalCta signupHref={site.links.signup} bookHref={site.links.bookCall} />
     </>
   );
 }

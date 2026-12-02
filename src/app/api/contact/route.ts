@@ -33,6 +33,10 @@ export async function POST(req: Request) {
   const errors = validateAll(data);
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
+  // Never fake success: with no Salesforge listener the lead could not be delivered, so say so.
+  // (The form shows "not connected yet" and points to the booking link.)
+  if (!process.env.SALESFORGE_INBOUND_URL?.trim()) return NextResponse.json({ ok: false, error: "not-configured" }, { status: 503 });
+
   // Respond first, then send to Salesforge in the background (never blocks the visitor).
   const dial = countryByIso(data.country)?.dial ?? "";
   const ctx = readContext(body);

@@ -19,7 +19,7 @@ export function StepsShowcase({ steps }: { steps: { title: string; body: string 
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} data-no-motion="">
-      <ol className="space-y-3">
+      <ol className="min-w-0 space-y-3">
         {steps.map((s, i) => {
           const on = i === active;
           return (
@@ -46,7 +46,7 @@ export function StepsShowcase({ steps }: { steps: { title: string; body: string 
         })}
       </ol>
 
-      <Tilt3D max={9} className="relative mx-auto w-full max-w-[520px]">
+      <Tilt3D max={9} className="relative mx-auto w-full min-w-0 max-w-[520px] pr-6 pb-6 sm:pr-8">
         <div aria-hidden className="absolute inset-0 rounded-[26px] border border-line bg-surface/60" style={{ transform: "translateZ(-50px) translate(22px,22px)" }} />
         <div className="glass relative min-h-[330px] rounded-[26px] p-6" style={{ transform: "translateZ(0)" }}>
           <div key={active} className="step-in">

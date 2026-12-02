@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CalendarClock, LogIn, Rocket } from "lucide-react";
 import { allPages, getBreadcrumbs, getHubChildren, getPage } from "@/content/registry";
 import type { PageEntry } from "@/content/types";
+import { PageJourney } from "@/components/page/PageJourney";
 import { site } from "@/lib/site";
 import { Demo } from "@/components/demos";
 import { Breadcrumbs, ContentSection, CtaBand, FaqList, HubListing, RelatedPages, SiteMapListing, StatusNotice, categoryIcon } from "@/components/page/blocks";
@@ -103,7 +104,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
                 <div aria-hidden className="absolute inset-0 rounded-[var(--radius-card)] border border-line bg-surface/50" style={{ transform: "translateZ(-90px) translate(30px, 30px)" }} />
                 <div aria-hidden className="absolute inset-0 rounded-[var(--radius-card)] border border-line bg-surface/70" style={{ transform: "translateZ(-45px) translate(15px, 15px)" }} />
                 <div className="relative"><HeroMockup page={page} /></div>
-                <span className="glass-dark absolute -top-4 -right-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white sm:-right-5" style={{ transform: "translateZ(80px) translateX(calc(var(--tx, 0) * -14px))" }}>
+                <span className="glass-dark absolute -top-4 right-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white sm:-right-3 lg:right-0" style={{ transform: "translateZ(80px) translateX(calc(var(--tx, 0) * -14px))" }}>
                   <Icon className="size-3.5 text-gold-400" aria-hidden /> {page.eyebrow}
                 </span>
                 <span className="glass absolute -bottom-3 left-4 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink-900 sm:inline-flex" style={{ transform: "translateZ(60px) translateX(calc(var(--tx, 0) * -10px))" }}>
@@ -139,6 +140,8 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
           </div>
         </section>
       )}
+
+      <PageJourney page={page} />
 
       <div className="container-x py-10 sm:py-16">
         {page.status === "needs-client-input" && <div className="mb-8 max-w-3xl sm:mb-10"><StatusNotice /></div>}

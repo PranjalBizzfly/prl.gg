@@ -15,7 +15,9 @@ async function post(body: string) {
 let r = await post(JSON.stringify({ name: "A", email: "bad", topic: "x", message: "hi" }));
 ok(r.status === 422 && r.json.errors?.email && r.json.errors?.name && r.json.errors?.message && r.json.errors?.topic && r.json.errors?.phone, "contact: invalid input → 422 with field errors (incl. phone)");
 r = await post(JSON.stringify({ name: "Test Person", email: "t@example.com", country: "IN", phone: "9876543210", topic: "sales", message: "I would like a demo please" }));
-ok(process.env.CONTACT_WEBHOOK_URL ? r.status === 200 : r.status === 503 && r.json.error === "not-configured", "contact: valid input without webhook → 503 not-configured (never fakes success)");
+// With SALESFORGE_INBOUND_URL set on the server a valid lead is accepted (and sent); without it the API must say "not-configured", never fake success.
+// NOTE: against a server that has the URL set, this sends one real test lead to Salesforge.
+ok((r.status === 200 && r.json.ok === true) || (r.status === 503 && r.json.error === "not-configured"), "contact: valid input → accepted (listener set) or 503 not-configured (never fakes success)");
 r = await post(JSON.stringify({ website: "spam", name: "x" }));
 ok(r.status === 200, "contact: honeypot submissions are silently accepted and dropped");
 r = await post("not json");

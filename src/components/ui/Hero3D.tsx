@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BarChart3, Check, Copy, Globe2, Lock, MousePointerClick, Smartphone, Timer } from "lucide-react";
+import { BarChart3, Check, Copy, Globe2, Lock, MousePointerClick, Repeat, Smartphone, Timer } from "lucide-react";
 import { Tilt3D } from "./Tilt3D";
 
 const RANGES = {
@@ -45,7 +45,7 @@ export function Hero3D({ qrSvg }: { qrSvg: string }) {
   };
 
   return (
-    <figure className="relative mx-auto w-full max-w-[640px] pb-2 sm:px-6 lg:max-w-none lg:px-10">
+    <figure className="relative mx-auto w-full max-w-[640px] overflow-x-clip px-4 pb-2 sm:px-6 lg:max-w-none lg:px-10">
       {/* Depth glow */}
       <div className="pointer-events-none absolute inset-x-6 top-10 bottom-6 rounded-[48px] bg-gradient-to-br from-gold-400/30 via-emerald-500/20 to-transparent blur-3xl" aria-hidden />
 
@@ -56,6 +56,7 @@ export function Hero3D({ qrSvg }: { qrSvg: string }) {
 
         {/* Main dashboard */}
         <div className="glass relative overflow-hidden rounded-[26px]" style={layer(0, 0)}>
+          <div aria-hidden className="hero-sheen pointer-events-none absolute inset-0 z-10" />
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
             <span className="flex gap-1.5" aria-hidden>
               <span className="size-2.5 rounded-full bg-[#f87171]" /><span className="size-2.5 rounded-full bg-[#fbbf24]" /><span className="size-2.5 rounded-full bg-[#34d399]" />
@@ -98,7 +99,7 @@ export function Hero3D({ qrSvg }: { qrSvg: string }) {
                     key={`${range}-${i}`}
                     onPointerEnter={() => setHovered(i)}
                     className={`bar-grow relative flex-1 origin-bottom rounded-t-md transition-colors ${hovered === i ? "bg-gold-500" : i === r.bars.length - 1 ? "bg-gold-500/90" : "bg-emerald-500/75"}`}
-                    style={{ height: `${h}%`, animationDelay: `${i * 22}ms` }}
+                    style={{ height: `${Math.min(100, h + (i === r.bars.length - 1 ? (live % 6) * 2 : 0))}%`, animationDelay: `${i * 22}ms` }}
                   >
                     {hovered === i && (
                       <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-md bg-forest-950 px-1.5 py-0.5 font-mono text-[10px] font-bold whitespace-nowrap text-white">{Math.round((h / 100) * (r.total / r.bars.length) * 1.9)}</span>
@@ -140,6 +141,13 @@ export function Hero3D({ qrSvg }: { qrSvg: string }) {
             <p className="flex items-center gap-1.5 text-ink-500"><Smartphone className="size-3 text-emerald-600" aria-hidden /> Mobile 62%</p>
             <p className="flex items-center gap-1.5 text-ink-500"><span className="size-2 rounded-full bg-gold-500" /> Desktop 31%</p>
           </div>
+        </div>
+
+        {/* Floating: the destination changes, the link does not */}
+        <div className="glass-dark absolute -top-10 left-6 hidden w-[230px] rounded-2xl p-3 sm:block" style={layer(60, 12)}>
+          <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-mist/70 uppercase"><Repeat className="size-3" aria-hidden /> Destination updated</p>
+          <p className="mt-1.5 truncate font-mono text-[11px] text-white/50 line-through">/summer-sale</p>
+          <p key={toast} className="toast-in truncate font-mono text-[11px] font-bold text-emerald-300">/{["autumn-sale", "winter-drop", "new-year"][toast % 3]} <span className="text-mist/60">· same link</span></p>
         </div>
 
         {/* Floating: live click toast */}

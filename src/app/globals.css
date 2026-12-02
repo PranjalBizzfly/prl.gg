@@ -381,12 +381,24 @@
 .float-slow { animation: float-y 7s ease-in-out infinite; }
 @keyframes float-y { 50% { translate: 0 -10px; } }
 
-/* Section depth: sections sit in a shared perspective and tilt back with scroll (set in SiteMotion). */
-@media (prefers-reduced-motion: no-preference) {
-  .motion-ready main { perspective: 1600px; perspective-origin: 50% 40%; }
-  .motion-ready main [data-section] {
-    transform: rotateX(var(--sr, 0deg)) translateZ(var(--sz, 0px));
-    transform-origin: 50% 50%;
-    transition-property: opacity, translate, scale, clip-path;
-  }
-}
+
+/* Ecosystem orbit: items ride the ring but stay upright. */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-unspin { to { transform: rotate(-360deg); } }
+.orbit-ring { container-type: inline-size; animation: orbit-spin 80s linear infinite; }
+.orbit-item { rotate: calc(var(--a, 0deg) * -1); animation: orbit-unspin 80s linear infinite; animation-play-state: inherit; }
+@media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-item { animation: none; } }
+
+/* Hero scene: packets travel along the 3D connector lines; bars rise in. */
+@keyframes hero-packet { from { left: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { left: var(--L, 200px); opacity: 0; } }
+@keyframes hero-bar { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+.hero-packet { animation: hero-packet 3.2s ease-in-out infinite; }
+.hero-bar { transform-origin: bottom; animation: hero-bar 1.2s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-packet { animation: none; opacity: 0; } .hero-bar { animation: none; } }
+/* Never allow a sideways scrollbar from 3D or off-screen decoration. */
+html, body { overflow-x: clip; }
+
+/* Hero dashboard: a slow light sweep across the glass. */
+@keyframes hero-sheen { 0% { transform: translateX(-120%) skewX(-18deg); } 55%, 100% { transform: translateX(220%) skewX(-18deg); } }
+.hero-sheen { background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.10) 50%, transparent 65%); width: 60%; animation: hero-sheen 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-sheen { animation: none; opacity: 0; } }

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BarChart3, CheckCircle2, LifeBuoy, Link2, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BarChart3, CalendarClock, CheckCircle2, LifeBuoy, Link2, Mail, ShieldCheck } from "lucide-react";
 import { site } from "@/lib/site";
 import { footerNav, legalNav, type NavColumn } from "@/lib/navigation";
 import { specFooter } from "@/lib/spec-footer";
 import { linkLabel } from "@/lib/page-names";
 import { Logo } from "./Logo";
+import { FooterGroup } from "./FooterGroup";
+import { FooterBody, FooterProvider, FooterToggle } from "./FooterCollapse";
 
 // Every page is linked once: pages listed in the document section are dropped from the other rows.
 const specHrefs = new Set(specFooter.flatMap((s) => s.columns.flatMap((c) => c.items.map((i) => i.href))));
@@ -41,6 +43,7 @@ const whyPoints = ["Every Link In One Place", "Clicks Tracked In Real Time", "Br
 export function Footer() {
   return (
     <footer className="relative mt-10 bg-[#060b10] text-mist/75">
+      <FooterProvider>
       {/* Top badge */}
       <div className="absolute inset-x-0 top-0 flex justify-center">
         <span className="-translate-y-1/2 rounded-b-2xl rounded-t-md bg-emerald-600 px-8 py-3 font-display text-sm font-bold italic text-white shadow-[0_10px_30px_-8px_rgb(16_185_129/0.6)]">
@@ -48,17 +51,68 @@ export function Footer() {
         </span>
       </div>
 
-      {/* Main grid */}
-      <div className="footer-x grid gap-12 pt-20 pb-14 lg:grid-cols-[320px_1fr_230px] lg:gap-10">
+      {/* Main grid. On phones one "Explore" row opens all the link groups; the brand block follows. */}
+      <div className="footer-x grid gap-6 pt-16 pb-8 md:gap-12 md:pt-20 md:pb-14 lg:grid-cols-[320px_1fr_230px] lg:gap-10">
+        <FooterToggle label={`Explore ${site.name}`} />
+        {/* Link columns */}
+        <FooterBody display="grid" className="grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3 md:gap-y-10 lg:col-start-2 lg:row-start-1 xl:grid-cols-4">
+          <div className="md:hidden">{leftColumn && <LinkColumn col={leftColumn} />}</div>
+          {middleColumns.map((col) => <LinkColumn key={col.heading} col={col} />)}
+        </FooterBody>
+
+        {/* Right column */}
+        <div className="max-md:contents lg:col-start-3 lg:row-start-1 lg:border-l lg:border-white/10 lg:pl-8">
+          <div className="hidden md:block"><Heading>Why {site.name}</Heading>
+          <ul className="space-y-3">
+            {whyPoints.map((p) => (
+              <li key={p} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 text-sm font-semibold text-white">
+                <CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-hidden /> {p}
+              </li>
+            ))}
+          </ul>
+          <a href={site.links.bookCall} className="mt-4 flex items-center justify-center gap-2 rounded-full border border-white/15 py-3 text-sm font-semibold text-white transition hover:border-emerald-500">
+            <span className="size-2 rounded-full bg-emerald-400" aria-hidden /> Talk To Sales <ArrowRight className="size-4" aria-hidden />
+          </a>
+          <a href={site.links.login} className="mt-4 flex items-center justify-between rounded-full bg-emerald-600 px-6 py-4 text-sm font-bold tracking-wider text-white uppercase shadow-[0_10px_30px_-10px_rgb(16_185_129/0.7)] transition hover:bg-emerald-500">
+            Sign In <ArrowUpRight className="size-4" aria-hidden />
+          </a>
+          </div>
+          {rightColumn && <FooterBody className="md:mt-10"><LinkColumn col={rightColumn} /></FooterBody>}
+        </div>
+
+      {/* Every page from the Master Website & Subdomain Architecture document */}
+      {/* One masonry flow (CSS columns), so short columns don't leave empty space. */}
+      <FooterBody id="site-directory" className="scroll-mt-24 lg:col-span-3 lg:row-start-2">
+        <div className="columns-1 gap-x-10 border-t border-white/10 py-4 md:columns-3 md:py-12 lg:columns-5">
+          {specFooter.flatMap((section) => section.columns.map((col) => ({ ...col, key: `${section.title}-${col.heading}` }))).map((col) => (
+              <nav key={col.key} aria-label={col.heading} className="mb-0 break-inside-avoid md:mb-10">
+                <FooterGroup heading={col.heading}>
+                <ul className="space-y-3 text-sm">
+                  {col.items.map((it) => (
+                    <li key={it.href}><Link href={it.href} className="transition hover:text-emerald-400">{linkLabel(it.href, it.label, col.heading)}</Link></li>
+                  ))}
+                </ul>
+                </FooterGroup>
+              </nav>
+          ))}
+        </div>
+      </FooterBody>
+
         {/* Brand column */}
-        <div className="lg:border-r lg:border-white/10 lg:pr-10">
-          <Logo inverted />
+        <div className="text-center md:text-left md:max-lg:order-first lg:col-start-1 lg:row-start-1 lg:border-r lg:border-white/10 lg:pr-10">
+          <div className="mb-6 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left md:hidden">
+            <p className="text-sm font-bold text-white">Why {site.name}</p>
+            <ul className="mt-3 space-y-2 border-t border-white/10 pt-3">
+              {whyPoints.map((p) => <li key={p} className="flex items-center gap-2.5 text-sm text-mist/90"><CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-hidden /> {p}</li>)}
+            </ul>
+          </div>
+          <div className="flex justify-center md:justify-start"><Logo inverted /></div>
           <p className="mt-6 text-[15px] leading-relaxed text-mist/85">
             Create, customize, track, protect and share every link from one link management platform.
           </p>
 
-          <h2 className="mt-7 mb-3 text-xs font-bold tracking-[0.14em] !text-white uppercase">Follow Us</h2>
-          <ul className="flex gap-2.5">
+          <h2 className="mt-7 mb-3 hidden text-xs font-bold tracking-[0.14em] !text-white uppercase md:block">Follow Us</h2>
+          <ul className="mt-6 flex justify-center gap-2.5 md:mt-0 md:justify-start">
             {socials.map((s) => (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${s.label}`} title={s.label}
@@ -70,7 +124,7 @@ export function Footer() {
             ))}
           </ul>
 
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-8 hidden space-y-3 text-left md:block">
             {featureCards.map(({ icon: Icon, ...c }) => (
               <li key={c.href}>
                 <Link href={c.href} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 transition hover:border-emerald-500/50">
@@ -85,52 +139,18 @@ export function Footer() {
             ))}
           </ul>
 
-          <a href={`mailto:${site.email}`} className="mt-6 flex items-center gap-3 border-y border-white/10 py-4 text-[15px] text-white transition hover:text-emerald-400">
+          <a href={`mailto:${site.email}`} className="mt-6 hidden items-center gap-3 border-y border-white/10 py-4 text-[15px] text-white transition hover:text-emerald-400 md:flex">
             <Mail className="size-4 text-emerald-400" aria-hidden /> {site.email}
           </a>
 
-          {leftColumn && <div className="mt-8"><LinkColumn col={leftColumn} /></div>}
-        </div>
-
-        {/* Link columns */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-4">
-          {middleColumns.map((col) => <LinkColumn key={col.heading} col={col} />)}
-        </div>
-
-        {/* Right column */}
-        <div className="lg:border-l lg:border-white/10 lg:pl-8">
-          <Heading>Why {site.name}</Heading>
-          <ul className="space-y-3">
-            {whyPoints.map((p) => (
-              <li key={p} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 text-sm font-semibold text-white">
-                <CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-hidden /> {p}
-              </li>
-            ))}
-          </ul>
-          <a href={site.links.bookCall} className="mt-4 flex items-center justify-center gap-2 rounded-full border border-white/15 py-3 text-sm font-semibold text-white transition hover:border-emerald-500">
-            <span className="size-2 rounded-full bg-emerald-400" aria-hidden /> Talk To Sales <ArrowRight className="size-4" aria-hidden />
+          <div className="mt-6 grid grid-cols-2 gap-3 md:hidden">
+            <a href={`mailto:${site.email}`} className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] py-3 text-sm font-semibold text-emerald-400 transition hover:border-emerald-500"><Mail className="size-4" aria-hidden /> Email Us</a>
+            <a href={site.links.bookCall} className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] py-3 text-sm font-semibold text-emerald-400 transition hover:border-emerald-500"><CalendarClock className="size-4" aria-hidden /> Talk To Sales</a>
+          </div>
+          <a href={site.links.signup} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 py-4 text-sm font-extrabold tracking-wider text-white uppercase shadow-[0_14px_30px_-12px_rgb(16_185_129/0.7)] md:hidden">
+            Get Started <ArrowRight className="size-4" aria-hidden />
           </a>
-          <a href={site.links.login} className="mt-4 flex items-center justify-between rounded-full bg-emerald-600 px-6 py-4 text-sm font-bold tracking-wider text-white uppercase shadow-[0_10px_30px_-10px_rgb(16_185_129/0.7)] transition hover:bg-emerald-500">
-            Sign In <ArrowUpRight className="size-4" aria-hidden />
-          </a>
-          {rightColumn && <div className="mt-10"><LinkColumn col={rightColumn} /></div>}
-        </div>
-      </div>
-
-      {/* Every page from the Master Website & Subdomain Architecture document */}
-      {/* One masonry flow (CSS columns), so short columns don't leave empty space. */}
-      <div id="site-directory" className="footer-x scroll-mt-24">
-        <div className="columns-2 gap-x-10 border-t border-white/10 py-12 sm:columns-3 lg:columns-5">
-          {specFooter.flatMap((section) => section.columns.map((col) => ({ ...col, key: `${section.title}-${col.heading}` }))).map((col) => (
-              <nav key={col.key} aria-label={col.heading} className="mb-10 break-inside-avoid">
-                <Heading>{col.heading}</Heading>
-                <ul className="space-y-3 text-sm">
-                  {col.items.map((it) => (
-                    <li key={it.href}><Link href={it.href} className="transition hover:text-emerald-400">{linkLabel(it.href, it.label)}</Link></li>
-                  ))}
-                </ul>
-              </nav>
-          ))}
+                    {leftColumn && <div className="mt-8 hidden text-left md:block"><LinkColumn col={leftColumn} /></div>}
         </div>
       </div>
 
@@ -138,7 +158,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="footer-x flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between">
           <nav aria-label="Legal">
-            <ul className="flex flex-wrap items-center gap-y-2 text-sm">
+            <ul className="flex flex-wrap items-center justify-center gap-y-2 text-sm md:justify-start">
               {legalLinks.map((l, idx) => (
                 <li key={l.href} className="flex items-center">
                   {idx > 0 && <span className="mx-3 size-1 rounded-full bg-white/30" aria-hidden />}
@@ -147,9 +167,9 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
             <span className="text-xs font-bold tracking-[0.14em] text-white uppercase">We Accept</span>
-            <PaymentCards />
+            <div className="flex justify-center md:justify-start"><PaymentCards /></div>
           </div>
         </div>
       </div>
@@ -158,12 +178,13 @@ export function Footer() {
       <div className="border-t border-white/10">
         <p className="footer-x py-5 text-center text-sm">
           © <CopyrightYear /> {site.name} · {site.fullName}. All rights reserved.{" "}
-          <span className="ml-3 font-semibold text-white">
+          <span className="mt-1 block font-semibold text-white md:ml-3 md:mt-0 md:inline">
             Made With{" "}
             <a href="https://mengo.si" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline underline-offset-4 hover:text-emerald-300">mengo.si</a>
           </span>
         </p>
       </div>
+      </FooterProvider>
     </footer>
   );
 }
@@ -182,11 +203,11 @@ function LinkColumn({ col }: { col: NavColumn }) {
   const shown = col.items.slice(0, VISIBLE);
   const rest = col.items.slice(VISIBLE);
   const item = (i: NavColumn["items"][number]) => (
-    <li key={i.href}><Link href={i.href} className="transition hover:text-emerald-400">{linkLabel(i.href, i.label)}</Link></li>
+    <li key={i.href}><Link href={i.href} className="transition hover:text-emerald-400">{linkLabel(i.href, i.label, col.heading)}</Link></li>
   );
   return (
     <nav aria-label={col.heading}>
-      <Heading>{col.heading}</Heading>
+      <FooterGroup heading={col.heading}>
       <ul className="space-y-3 text-sm">{shown.map(item)}</ul>
       {rest.length > 0 && (
         <details className="group mt-3">
@@ -197,6 +218,7 @@ function LinkColumn({ col }: { col: NavColumn }) {
           <ul className="mt-3 space-y-3 text-sm">{rest.map(item)}</ul>
         </details>
       )}
+      </FooterGroup>
     </nav>
   );
 }
@@ -213,7 +235,7 @@ const socials = [
 function PaymentCards() {
   const card = "grid h-9 w-14 place-items-center rounded-md";
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Accepted payment methods">
+    <ul className="flex flex-wrap justify-center gap-2 md:justify-start" aria-label="Accepted payment methods">
       <li className={`${card} bg-[#1f3b70]`} title="Mastercard"><svg viewBox="0 0 32 20" className="h-5" aria-label="Mastercard"><circle cx="12" cy="10" r="7" fill="#eb001b" /><circle cx="20" cy="10" r="7" fill="#f79e1b" fillOpacity=".9" /></svg></li>
       <li className={`${card} bg-[#1f3b70]`} title="Maestro"><svg viewBox="0 0 32 20" className="h-5" aria-label="Maestro"><circle cx="12" cy="10" r="7" fill="#0099df" /><circle cx="20" cy="10" r="7" fill="#eb001b" fillOpacity=".85" /></svg></li>
       <li className={`${card} bg-white`} title="Diners Club"><svg viewBox="0 0 24 24" className="h-6" aria-label="Diners Club"><circle cx="12" cy="12" r="9" fill="none" stroke="#0079be" strokeWidth="2" /><path d="M10 7v10M14 7v10" stroke="#0079be" strokeWidth="2" /></svg></li>

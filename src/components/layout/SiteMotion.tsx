@@ -131,14 +131,6 @@ export function SiteMotion() {
         const max = root.scrollHeight - innerHeight;
         bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
         if (hero && scrollY < innerHeight * 1.2) hero.style.setProperty("--py", `${scrollY * 0.12}px`);
-        // 3D depth: each section tilts back as it enters/leaves the middle of the screen.
-        document.querySelectorAll<HTMLElement>("main [data-section]").forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.bottom < -200 || r.top > innerHeight + 200) return;
-          const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-          el.style.setProperty("--sr", `${(p * -6).toFixed(2)}deg`);
-          el.style.setProperty("--sz", `${(-Math.abs(p) * 60).toFixed(0)}px`);
-        });
         // Safety net: anything the observers missed (fast scroll, clipped sections) that is
         // now above the bottom edge of the viewport must never stay hidden.
         document.querySelectorAll<HTMLElement>("[data-section]:not([data-in]), [data-reveal]:not([data-in])").forEach((el) => {
@@ -149,6 +141,13 @@ export function SiteMotion() {
     };
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+    // Backstop: whatever the observers or scroll events missed (fast jumps, resizes, late content)
+    // is revealed as soon as it is on screen or already above it. Content must never stay hidden.
+    const sweep = setInterval(() => {
+      document.querySelectorAll<HTMLElement>("[data-section]:not([data-in]), [data-reveal]:not([data-in])").forEach((el) => {
+        if (el.getBoundingClientRect().top < innerHeight * 0.92) el.dataset.in = "";
+      });
+    }, 500);
 
     return () => {
       io.disconnect();
@@ -158,6 +157,7 @@ export function SiteMotion() {
       removeEventListener("load", start);
       document.removeEventListener("pointermove", onMove);
       removeEventListener("scroll", onScroll);
+      clearInterval(sweep);
       bar.remove();
     };
   }, [pathname]);
