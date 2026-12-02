@@ -66,7 +66,7 @@ export function SiteMotion() {
         else sectionIo.observe(el);
       });
       document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
-        if (el.dataset.reveal || el.closest("[data-reveal]:not([data-in])") || el.closest("header, dialog, [role=dialog]")) return;
+        if (el.dataset.reveal || el.closest("[data-no-motion]") || el.closest("[data-reveal]:not([data-in])") || el.closest("header, dialog, [role=dialog]")) return;
         const kind = el.matches("img, .card, .grid > *") ? "zoom" : el.matches("h1, h2") ? "rise" : "fade";
         el.dataset.reveal = kind;
         const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
@@ -75,7 +75,9 @@ export function SiteMotion() {
         if (el.getBoundingClientRect().top < innerHeight * 0.9 && scrollY === 0) requestAnimationFrame(() => (el.dataset.in = ""));
         else io.observe(el);
       });
-      document.querySelectorAll<HTMLElement>(TILT).forEach((el) => (el.dataset.tilt3d = ""));
+      document.querySelectorAll<HTMLElement>(TILT).forEach((el) => {
+        if (!el.closest("[data-no-motion]")) el.dataset.tilt3d = "";
+      });
     };
     // Wait until React has hydrated the page: touching server HTML earlier causes
     // hydration mismatches, and React then strips our changes on its next render.
@@ -129,6 +131,19 @@ export function SiteMotion() {
         const max = root.scrollHeight - innerHeight;
         bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
         if (hero && scrollY < innerHeight * 1.2) hero.style.setProperty("--py", `${scrollY * 0.12}px`);
+        // 3D depth: each section tilts back as it enters/leaves the middle of the screen.
+        document.querySelectorAll<HTMLElement>("main [data-section]").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > innerHeight + 200) return;
+          const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+          el.style.setProperty("--sr", `${(p * -6).toFixed(2)}deg`);
+          el.style.setProperty("--sz", `${(-Math.abs(p) * 60).toFixed(0)}px`);
+        });
+        // Safety net: anything the observers missed (fast scroll, clipped sections) that is
+        // now above the bottom edge of the viewport must never stay hidden.
+        document.querySelectorAll<HTMLElement>("[data-section]:not([data-in]), [data-reveal]:not([data-in])").forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight * 0.92) el.dataset.in = "";
+        });
         ticking = false;
       });
     };

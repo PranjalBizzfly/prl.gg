@@ -38,7 +38,7 @@ export async function proxy(request: NextRequest) {
   const sub = subdomainOf(request.headers.get("host"));
   if (sub && path === "/") return NextResponse.rewrite(new URL(`/ecosystem/${sub}`, request.url));
 
-  if (known.has(path) || path === "/not-found-page") return NextResponse.next();
+  if (known.has(path) || path === "/not-found-page" || path === "/explore") return NextResponse.next();
 
   // A rewrite cannot change the status, so respond directly with the
   // prerendered 404 page's HTML and a real 404 status.

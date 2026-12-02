@@ -11,6 +11,7 @@ import { ContactForm } from "@/components/page/ContactForm";
 import { HeroMockup } from "@/components/page/HeroMockup";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TypeText } from "@/components/ui/TypeText";
+import { Tilt3D } from "@/components/ui/Tilt3D";
 
 
 export function generateStaticParams() {
@@ -76,6 +77,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
 
       {/* Hero */}
       <section className={`relative overflow-hidden border-b border-line ${page.template === "feature" ? "bg-surface" : "bg-offwhite"}`}>
+        <div className="aurora" aria-hidden />
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
         <div className="container-x relative py-8 sm:py-12 lg:py-16">
           <Breadcrumbs items={crumbs} />
@@ -95,7 +97,20 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
                 </a>
               </div>
             </div>
-            <HeroMockup page={page} />
+            <div className="relative mx-auto w-full min-w-0 max-w-md pr-5 pb-5 sm:pr-8 lg:max-w-none">
+              <Tilt3D max={9} className="relative">
+                {/* Stacked panels behind the mockup give it real depth */}
+                <div aria-hidden className="absolute inset-0 rounded-[var(--radius-card)] border border-line bg-surface/50" style={{ transform: "translateZ(-90px) translate(30px, 30px)" }} />
+                <div aria-hidden className="absolute inset-0 rounded-[var(--radius-card)] border border-line bg-surface/70" style={{ transform: "translateZ(-45px) translate(15px, 15px)" }} />
+                <div className="relative"><HeroMockup page={page} /></div>
+                <span className="glass-dark absolute -top-4 -right-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white sm:-right-5" style={{ transform: "translateZ(80px) translateX(calc(var(--tx, 0) * -14px))" }}>
+                  <Icon className="size-3.5 text-gold-400" aria-hidden /> {page.eyebrow}
+                </span>
+                <span className="glass absolute -bottom-3 left-4 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink-900 sm:inline-flex" style={{ transform: "translateZ(60px) translateX(calc(var(--tx, 0) * -10px))" }}>
+                  <span className="size-2 animate-pulse rounded-full bg-emerald-500" /> PRL.gg
+                </span>
+              </Tilt3D>
+            </div>
           </div>
         </div>
       </section>
@@ -130,7 +145,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
 
         {article ? (
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
-            <article className="min-w-0 max-w-3xl">
+            <article className="min-w-0">
               {page.sections.map((s, i) => <ContentSection key={s.heading} s={s} index={i} numbered={page.template === "guide"} />)}
               {page.slug === "compare/traditional-url-shortener" && <div className="py-6"><ComparisonTable /></div>}
             </article>
@@ -162,7 +177,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
             </div>
           ) : (
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px]">
-              <div className="min-w-0 max-w-3xl">
+              <div className="min-w-0">
                 {page.sections.map((s, i) => <ContentSection key={s.heading} s={s} index={i} />)}
               </div>
               <aside className="space-y-4">

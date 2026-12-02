@@ -16,6 +16,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { linkLabel } from "@/lib/page-names";
 import { toTitleCase } from "@/lib/text";
 import { TypeText } from "@/components/ui/TypeText";
+import QRCode from "qrcode";
+import { Hero3D } from "@/components/ui/Hero3D";
+import { SecurityCube } from "@/components/ui/SecurityCube";
+import { StepsShowcase } from "@/components/ui/StepsShowcase";
 
 export const metadata: Metadata = {
   title: { absolute: "PRL.gg | Personal Redirect Link: Smart URL Shortener" },
@@ -75,15 +79,17 @@ const FAQS = [
   { q: "Will PRL.gg provide an API?", a: "PRL.gg is designed with future API integrations in mind. A public API isn't available today. Teams that need volume now can use bulk upload." },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const qrSvg = await QRCode.toString("https://prl.gg/summer", { type: "svg", margin: 1, color: { dark: "#07231a", light: "#ffffff" } });
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "PRL.gg", alternateName: "Personal Redirect Link", applicationCategory: "BusinessApplication", operatingSystem: "Web", description: site.description, url: site.url }} />
 
       {/* Hero */}
       <section className="relative overflow-hidden">
+        <div className="aurora" aria-hidden />
         <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden />
-        <div className="container-x relative grid grid-cols-1 items-center gap-10 py-10 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+        <div className="container-x relative grid grid-cols-1 items-center gap-10 py-10 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:py-28">
           <div>
             <p className="eyebrow"><Link2 className="size-3.5" aria-hidden /> Personal Redirect Link: the link control layer</p>
             <h1 className="mt-5 text-[40px] font-extrabold leading-[1.04] sm:text-6xl lg:text-[66px]">
@@ -104,31 +110,56 @@ export default function Home() {
               <li className="flex items-center gap-2"><BarChart3 className="size-4 text-gold-600" aria-hidden /> Click-level analytics</li>
             </ul>
           </div>
-          <DashboardMock />
+          <Hero3D qrSvg={qrSvg} />
         </div>
       </section>
 
-      {/* Verb strip */}
-      <section aria-label="What PRL.gg does" className="border-y border-line bg-surface">
-        <ul className="container-x grid grid-cols-3 gap-y-4 py-6 text-center sm:grid-cols-6">
-          {["Shorten", "Customize", "Track", "Protect", "Share", "Analyze"].map((v) => (
-            <li key={v} className="font-display text-sm font-bold tracking-wide text-ink-500 uppercase">{v}</li>
+      {/* Verb marquee */}
+      <section aria-label="What PRL.gg does" className="overflow-hidden border-y border-line bg-surface py-6">
+        <div className="marquee" aria-hidden>
+          {[0, 1].map((n) => (
+            <div key={n} className="marquee-track font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {["Shorten", "Customize", "Track", "Protect", "Share", "Analyze"].map((v, i) => (
+                <span key={v} className="flex items-center gap-12">
+                  <span className={i % 2 ? "outline-text" : "text-ink-900"}>{v}</span>
+                  <span className="size-2.5 rotate-45 bg-gold-500" />
+                </span>
+              ))}
+            </div>
           ))}
-        </ul>
+        </div>
+        <p className="sr-only">Shorten, customize, track, protect, share, analyze.</p>
       </section>
 
       {/* Capabilities */}
       <section id="features" className="py-14 sm:py-20 lg:py-24">
         <div className="container-x">
           <SectionHeading eyebrow="Platform capabilities" title="Everything you need to control your links" intro="Create, manage, protect, track and share every link, from a single short URL to an entire multi-channel campaign." />
-          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map((c) => (
-              <Link key={c.title} href={c.href} className="card group p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-[var(--shadow-lift)]">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><c.icon className="size-5" aria-hidden /></span>
-                <h3 className="mt-5 text-lg font-bold group-hover:text-emerald-700"><TypeText text={linkLabel(c.href, c.title)} /></h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{c.body}</p>
-              </Link>
-            ))}
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+            {CAPABILITIES.map((c, i) => {
+              const hero = i === 0;
+              const wide = i === 5;
+              return (
+                <Link
+                  key={c.title}
+                  href={c.href}
+                  className={`card bento group p-6 transition duration-300 hover:border-emerald-500 hover:shadow-[var(--shadow-lift)] ${hero ? "lg:col-span-2 lg:row-span-2 lg:p-9" : ""} ${wide ? "lg:col-span-2" : ""}`}
+                >
+                  <span className={`flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition duration-300 group-hover:scale-110 group-hover:-rotate-6 ${hero ? "size-14" : "size-11"}`}><c.icon className={hero ? "size-7" : "size-5"} aria-hidden /></span>
+                  <h3 className={`mt-5 font-bold group-hover:text-emerald-700 ${hero ? "text-3xl" : "text-lg"}`}><TypeText text={linkLabel(c.href, c.title)} /></h3>
+                  <p className={`mt-2 leading-relaxed text-ink-500 ${hero ? "max-w-md text-lg" : "text-[15px]"}`}>{c.body}</p>
+                  {hero && (
+                    <div className="mt-8 space-y-3 font-mono text-xs sm:text-sm" aria-hidden>
+                      <div className="truncate rounded-xl border border-line bg-offwhite/70 px-4 py-3 text-ink-400 line-through decoration-ink-400/50">https://example.com/marketing/campaign/summer-sale?utm_source=…</div>
+                      <div className="flex items-center justify-between rounded-xl bg-forest-950 px-4 py-3.5 text-white shadow-lg transition duration-300 group-hover:-translate-y-1">
+                        <span className="font-bold">PRL.gg/<span className="text-gold-400">summer</span></span>
+                        <ArrowRight className="size-4 text-gold-400" />
+                      </div>
+                    </div>
+                  )}
+                </Link>
+              );
+            })}
           </div>
           <p className="mt-8"><Link href="/features" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel("/features", "Features")} <ArrowRight className="size-4" aria-hidden /></Link></p>
         </div>
@@ -142,19 +173,23 @@ export default function Home() {
       <Feature id="qr-codes" eyebrow="QR codes" title="Every link can become a QR code" body="Print it on a brochure, a property board, a menu, an event badge or a product box. The QR points at your Personal Redirect Link, so you can change the destination later without reprinting anything." points={["Generated instantly with every short link.", "QR scans show up in analytics like any other source.", "Update the destination and every printed code follows."]} href="/features/qr-code-generator" cta="Explore QR Codes" demo={<QrDemo />} />
 
       {/* Security grid */}
-      <section className="bg-forest-950 py-14 text-white sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-forest-950 py-14 text-white sm:py-20 lg:py-24">
+        <div className="pointer-events-none absolute -top-40 left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl" aria-hidden />
         <div className="container-x">
           <p className="eyebrow !border-white/10 !bg-white/5 !text-gold-400">Security &amp; governance</p>
           <h2 className="mt-3 max-w-2xl text-3xl font-extrabold !text-white sm:text-4xl"><TypeText text={"Your Links. Your Rules."} /></h2>
           <p className="mt-4 max-w-2xl text-lg text-mist/75">A redirect is a doorway into your brand. PRL.gg gives you the locks, the timers and the access list that doorway deserves.</p>
-          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-            {SECURITY.map((s) => (
-              <div key={s.title} className="rounded-[var(--radius-card)] border border-white/10 bg-white/[0.03] p-6">
-                <s.icon className="size-6 text-gold-400" aria-hidden />
-                <h3 className="mt-4 text-lg font-bold !text-white"><TypeText text={toTitleCase(s.title)} /></h3>
-                <p className="mt-1.5 text-sm text-mist/70">{s.body}</p>
-              </div>
-            ))}
+          <div className="mt-8 grid items-center gap-10 sm:mt-12 lg:grid-cols-[360px_1fr] lg:gap-14">
+            <SecurityCube />
+            <div className="grid gap-4 sm:grid-cols-2">
+              {SECURITY.map((s) => (
+                <div key={s.title} className="bento group rounded-[var(--radius-card)] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-gold-400/40 hover:bg-white/[0.06]">
+                  <s.icon className="size-6 text-gold-400 transition duration-300 group-hover:scale-110" aria-hidden />
+                  <h3 className="mt-4 text-lg font-bold !text-white"><TypeText text={toTitleCase(s.title)} /></h3>
+                  <p className="mt-1.5 text-sm text-mist/70">{s.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
           <Link href="/features/link-security" className="btn-gold mt-10">{linkLabel("/features/link-security", "Link Security")} <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
@@ -180,15 +215,7 @@ export default function Home() {
       <section id="how-it-works" className="border-y border-line bg-surface py-14 sm:py-20 lg:py-24">
         <div className="container-x">
           <SectionHeading eyebrow="How it works" title="From long URL to smart link in four steps" intro="No setup, no scripts, no waiting. Paste, customize, protect, share." center />
-          <ol className="mt-14 grid gap-6 md:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative rounded-[var(--radius-card)] border border-line bg-offwhite p-6">
-                <span className="font-mono text-sm font-bold text-gold-600">0{i + 1}</span>
-                <h3 className="mt-3 text-lg font-bold"><TypeText text={toTitleCase(s.title)} /></h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-14"><StepsShowcase steps={STEPS.map((x) => ({ ...x, title: toTitleCase(x.title) }))} /></div>
           <p className="mt-10 text-center"><Link href="/how-it-works" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel("/how-it-works", "How It Works")} <ArrowRight className="size-4" aria-hidden /></Link></p>
         </div>
       </section>
@@ -242,7 +269,7 @@ export default function Home() {
 
       <section id="faq" className="container-x py-12">
         <FaqList faqs={FAQS} title="Questions, Answered" />
-        <p className="-mt-4 pb-8"><Link href="/resources/faq" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">{linkLabel("/resources/faq", "FAQ")} <ArrowRight className="size-4" aria-hidden /></Link></p>
+        <p className="pb-8 text-center"><Link href="/resources/faq" className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">View All FAQs <ArrowRight className="size-4" aria-hidden /></Link></p>
       </section>
 
       <CtaBand />
@@ -268,46 +295,5 @@ function Feature({ id, eyebrow, title, body, points, href, cta, demo, flip }: { 
         <div className={`min-w-0 ${flip ? "lg:order-1" : ""}`}>{demo}</div>
       </div>
     </section>
-  );
-}
-
-function DashboardMock() {
-  const bars = [32, 44, 38, 56, 50, 68, 62, 74, 70, 86, 80, 92, 88, 100];
-  return (
-    <figure className="relative">
-      <div className="pointer-events-none absolute -inset-6 rounded-[40px] bg-gradient-to-br from-gold-100 via-transparent to-emerald-100 blur-2xl" aria-hidden />
-      <div className="card relative overflow-hidden">
-        <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <span className="text-xs font-semibold text-ink-500">PRL.gg / Link Dashboard</span>
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700"><span className="size-2 rounded-full bg-emerald-500" /> Active</span>
-        </div>
-        <div className="space-y-5 p-5">
-          <div>
-            <p className="text-[11px] font-semibold tracking-wide text-ink-400 uppercase">Destination URL</p>
-            <p className="mt-1 truncate font-mono text-xs text-ink-500">https://example.com/marketing/campaign/summer-sale/product</p>
-          </div>
-          <div className="rounded-2xl bg-forest-950 p-4">
-            <p className="text-[11px] text-mist/70">Your Personal Redirect Link</p>
-            <p className="mt-1 font-mono text-xl font-bold text-white">PRL.gg/<span className="text-gold-400">summer</span></p>
-            <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-              {["QR Ready", "UTM Enabled", "Expires 31 Dec"].map((t) => <span key={t} className="rounded-full bg-white/10 px-2 py-0.5 text-mist">{t}</span>)}
-            </div>
-          </div>
-          <div className="grid grid-cols-[1fr_auto] items-end gap-4">
-            <div>
-              <p className="text-[11px] font-semibold tracking-wide text-ink-400 uppercase">Clicks · last 14 days</p>
-              <div className="mt-3 flex h-20 items-end gap-1" aria-hidden>
-                {bars.map((h, i) => <span key={i} className="flex-1 rounded-t bg-emerald-500/80" style={{ height: `${h}%` }} />)}
-              </div>
-            </div>
-            <div className="rounded-xl border border-line p-2 text-center">
-              <QrCode className="size-14 text-ink-900" aria-hidden />
-              <p className="mt-1 text-[10px] font-semibold text-ink-500">Scan me</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <figcaption className="mt-3 text-center text-xs text-ink-400">Illustrative dashboard preview, not real data.</figcaption>
-    </figure>
   );
 }

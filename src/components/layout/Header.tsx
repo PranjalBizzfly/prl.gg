@@ -36,7 +36,7 @@ export function Header({ searchGroups, startHere }: { searchGroups: SearchGroup[
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       const typing = t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName);
-      if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {
+      if ((e.key === "/" && !typing) || (e.key?.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {
         e.preventDefault();
         setSearchOpen(true);
         setOpenMenu(null);
