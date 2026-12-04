@@ -24,8 +24,8 @@
   /* Text */
   --c-ink-900: #0b1712;
   --c-ink-700: #27342e;
-  --c-ink-500: #56655d;
-  --c-ink-400: #7b887f;
+  --c-ink-500: #4d5b53;
+  --c-ink-400: #53615a;
   /* Forest (wordmark family) — dark bands, primary actions */
   --c-forest-950: #04150f;
   --c-forest-900: #072018;
@@ -34,7 +34,7 @@
   /* Green (logo end) — links, icons, success */
   --c-emerald-700: #0f5a35;
   --c-emerald-600: #17693f;
-  --c-emerald-500: #1f8a55;
+  --c-emerald-500: #1b7d4c;
   --c-emerald-400: #3fbf83;
   --c-emerald-100: #d8ede0;
   --c-emerald-50: #edf6f0;
@@ -42,7 +42,7 @@
   --c-olive-500: #7f8a3a;
   /* Gold (logo start) — accents, highlights */
   --c-gold-700: #7d6318;
-  --c-gold-600: #a3822a;
+  --c-gold-600: #745a12;
   --c-gold-500: #c19f37;
   --c-gold-400: #d9bd66;
   --c-gold-100: #f4ebd2;
@@ -70,7 +70,47 @@
   --c-ink-900: #eef4f0;
   --c-ink-700: #c3d1c9;
   --c-ink-500: #93a69b;
-  --c-ink-400: #71857a;
+  --c-ink-400: #87998f;
+  --c-forest-950: #030b08;
+  --c-forest-900: #0d241b;    /* lifted so dark bands read against the canvas */
+  --c-forest-800: #123024;
+  --c-forest-700: #19402f;
+  --c-emerald-700: #7fdcac;   /* links/labels need light tints on dark */
+  --c-emerald-600: #4fc98d;
+  --c-emerald-500: #35a873;
+  --c-emerald-400: #8be3b6;
+  --c-emerald-100: #4fc98d2e;
+  --c-emerald-50: #4fc98d17;
+  --c-olive-500: #a3ae55;
+  --c-gold-700: #e6cb78;
+  --c-gold-600: #d8b85a;
+  --c-gold-500: #cfac45;
+  --c-gold-400: #e3c770;
+  --c-gold-100: #cfac4524;
+  --c-danger: #f97066;
+  --c-primary: #e9f0ea;       /* inverted, ivory button on forest night */
+  --c-primary-hover: #ffffff;
+  --c-primary-fg: #072018;
+  --g-brand: linear-gradient(100deg, #dcc06a 0%, #a8b35a 42%, #4fc98d 100%);
+  --sh-soft: 0 1px 2px #0000004d, 0 14px 34px -14px #00000099;
+  --sh-lift: 0 30px 70px -28px #000000b3, 0 0 0 1px #ffffff12;
+  --grid-line: #ffffff0a;
+}
+
+/* Areas that are dark in BOTH themes (dark bands, dark cards, the footer) use the dark tokens, so
+   buttons, pills, links and text inside them stay readable in the light theme too.
+   Keep these values in step with [data-theme="dark"] above. */
+[data-theme="light"] :is(.bg-forest-950, .glass-dark, footer) {
+  color-scheme: dark;
+  --c-bg: #06110d;            /* forest night */
+  --c-surface: #0c1a14;
+  --c-surface-2: #11231b;
+  --c-line: #ffffff17;
+  --c-line-soft: #ffffff0d;
+  --c-ink-900: #eef4f0;
+  --c-ink-700: #c3d1c9;
+  --c-ink-500: #93a69b;
+  --c-ink-400: #87998f;
   --c-forest-950: #030b08;
   --c-forest-900: #0d241b;    /* lifted so dark bands read against the canvas */
   --c-forest-800: #123024;

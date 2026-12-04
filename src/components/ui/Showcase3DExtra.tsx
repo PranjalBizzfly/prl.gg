@@ -35,7 +35,7 @@ export function UseCaseCoverflow({ items }: { items: UseCaseItem[] }) {
               className="absolute left-1/2 top-0 w-[78%] max-w-sm transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] sm:w-80"
               style={{
                 transform: `translateX(calc(-50% + ${off * 62}%)) translateZ(${-abs * 150}px) rotateY(${off * -32}deg)`,
-                opacity: hidden ? 0 : 1 - abs * 0.28,
+                opacity: hidden ? 0 : 1 - abs * 0.08,
                 zIndex: 10 - abs,
                 pointerEvents: hidden ? "none" : "auto",
               }}

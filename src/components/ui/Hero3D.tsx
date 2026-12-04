@@ -65,7 +65,7 @@ export function Hero3D({ qrSvg }: { qrSvg: string }) {
             <span className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700"><span className="size-2 animate-pulse rounded-full bg-emerald-500" /> Live</span>
           </div>
 
-          <div className="space-y-5 p-5 sm:p-6">
+          <div className="space-y-5 p-5 pt-20 sm:p-6 sm:pt-16">
             <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold tracking-wide text-ink-400 uppercase">Destination URL</p>
@@ -139,14 +139,14 @@ export function Hero3D({ qrSvg }: { qrSvg: string }) {
           <div className="min-w-0 text-[11px]">
             <p className="font-bold text-ink-900">Devices</p>
             <p className="flex items-center gap-1.5 text-ink-500"><Smartphone className="size-3 text-emerald-600" aria-hidden /> Mobile 62%</p>
-            <p className="flex items-center gap-1.5 text-ink-500"><span className="size-2 rounded-full bg-gold-500" /> Desktop 31%</p>
+            <p className="flex items-center gap-1.5 text-ink-700"><span className="size-2 rounded-full bg-gold-500" /> Desktop 31%</p>
           </div>
         </div>
 
         {/* Floating: the destination changes, the link does not */}
         <div className="glass-dark absolute -top-10 left-6 hidden w-[230px] rounded-2xl p-3 sm:block" style={layer(60, 12)}>
           <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-mist/70 uppercase"><Repeat className="size-3" aria-hidden /> Destination updated</p>
-          <p className="mt-1.5 truncate font-mono text-[11px] text-white/50 line-through">/summer-sale</p>
+          <p className="mt-1.5 truncate font-mono text-[11px] text-white/70 line-through">/summer-sale</p>
           <p key={toast} className="toast-in truncate font-mono text-[11px] font-bold text-emerald-300">/{["autumn-sale", "winter-drop", "new-year"][toast % 3]} <span className="text-mist/60">· same link</span></p>
         </div>
 
@@ -160,7 +160,7 @@ export function Hero3D({ qrSvg }: { qrSvg: string }) {
         </div>
       </Tilt3D>
 
-      <figcaption className="mt-12 text-center text-xs text-ink-400">Illustrative dashboard preview, not real data. Move your pointer over it.</figcaption>
+      <figcaption className="mt-12 text-center text-xs text-ink-700">Illustrative dashboard preview, not real data. Move your pointer over it.</figcaption>
     </figure>
   );
 }

@@ -46,7 +46,7 @@ export function Footer() {
       <FooterProvider>
       {/* Top badge */}
       <div className="absolute inset-x-0 top-0 flex justify-center">
-        <span className="-translate-y-1/2 rounded-b-2xl rounded-t-md bg-emerald-600 px-8 py-3 font-display text-sm font-bold italic text-white shadow-[0_10px_30px_-8px_rgb(16_185_129/0.6)]">
+        <span className="-translate-y-1/2 rounded-b-2xl rounded-t-md bg-[#17693f] px-8 py-3 font-display text-sm font-bold italic text-white shadow-[0_10px_30px_-8px_rgb(16_185_129/0.6)]">
           Short Links, Smarter Redirects
         </span>
       </div>
@@ -73,7 +73,7 @@ export function Footer() {
           <a href={site.links.bookCall} className="mt-4 flex items-center justify-center gap-2 rounded-full border border-white/15 py-3 text-sm font-semibold text-white transition hover:border-emerald-500">
             <span className="size-2 rounded-full bg-emerald-400" aria-hidden /> Talk To Sales <ArrowRight className="size-4" aria-hidden />
           </a>
-          <a href={site.links.login} className="mt-4 flex items-center justify-between rounded-full bg-emerald-600 px-6 py-4 text-sm font-bold tracking-wider text-white uppercase shadow-[0_10px_30px_-10px_rgb(16_185_129/0.7)] transition hover:bg-emerald-500">
+          <a href={site.links.login} className="mt-4 flex items-center justify-between rounded-full bg-[#17693f] px-6 py-4 text-sm font-bold tracking-wider text-white uppercase shadow-[0_10px_30px_-10px_rgb(16_185_129/0.7)] transition hover:bg-emerald-500">
             Sign In <ArrowUpRight className="size-4" aria-hidden />
           </a>
           </div>
@@ -147,7 +147,7 @@ export function Footer() {
             <a href={`mailto:${site.email}`} className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] py-3 text-sm font-semibold text-emerald-400 transition hover:border-emerald-500"><Mail className="size-4" aria-hidden /> Email Us</a>
             <a href={site.links.bookCall} className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] py-3 text-sm font-semibold text-emerald-400 transition hover:border-emerald-500"><CalendarClock className="size-4" aria-hidden /> Talk To Sales</a>
           </div>
-          <a href={site.links.signup} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 py-4 text-sm font-extrabold tracking-wider text-white uppercase shadow-[0_14px_30px_-12px_rgb(16_185_129/0.7)] md:hidden">
+          <a href={site.links.signup} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#1a7a4a] to-[#0f5a35] py-4 text-sm font-extrabold tracking-wider text-white uppercase shadow-[0_14px_30px_-12px_rgb(16_185_129/0.7)] md:hidden">
             Get Started <ArrowRight className="size-4" aria-hidden />
           </a>
                     {leftColumn && <div className="mt-8 hidden text-left md:block"><LinkColumn col={leftColumn} /></div>}

@@ -68,7 +68,7 @@ export function LinkTransform() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className={`inline-flex items-center gap-1 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 px-5 py-3 font-mono text-lg font-bold text-forest-950 shadow-[0_20px_50px_-12px_rgba(16,185,129,.55)] transition-all duration-700 sm:text-2xl ${done ? "scale-100 opacity-100" : "scale-90 opacity-40"}`}>
+        <div className={`inline-flex items-center gap-1 rounded-2xl bg-[#4ade9f] bg-gradient-to-br from-[#6ee7b7] to-[#34d399] px-5 py-3 font-mono text-lg font-bold text-[#04150f] shadow-[0_20px_50px_-12px_rgba(16,185,129,.55)] transition-all duration-700 sm:text-2xl ${done ? "scale-100" : "scale-95"}`}>
           prl.gg/<input
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
@@ -83,7 +83,7 @@ export function LinkTransform() {
           </span>
         ))}
       </div>
-      <p className="mt-4 text-sm text-mist/60">Type your own slug. The tracking tags move out of the URL and into the link, so the link stays short and every click is still attributed.</p>
+      <p className="mt-4 text-sm text-mist/75">Type your own slug. The tracking tags move out of the URL and into the link, so the link stays short and every click is still attributed.</p>
     </div>
   );
 }
@@ -141,7 +141,7 @@ export function CommandCenter() {
           </div>
           {/* sources */}
           <div className={`${panel} absolute right-0 top-0 w-[46%] p-4 sm:w-[40%]`} style={{ transform: "translateZ(70px)" }}>
-            <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-mist/60">Traffic sources</div>
+            <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-mist/75">Traffic sources</div>
             {SOURCES.map(([n, v]) => (
               <div key={n} className="mb-2 last:mb-0">
                 <div className="flex justify-between text-xs text-white/90"><span>{n}</span><span>{v}%</span></div>
@@ -151,21 +151,21 @@ export function CommandCenter() {
           </div>
           {/* geo */}
           <div className={`${panel} absolute bottom-4 left-[6%] w-[52%] p-4 sm:w-[40%]`} style={{ transform: "translateZ(120px)" }}>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-mist/60"><Globe2 className="size-3.5" aria-hidden /> Countries</div>
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-mist/75"><Globe2 className="size-3.5" aria-hidden /> Countries</div>
             {GEO.map(([n, v]) => (
               <div key={n} className="flex items-center justify-between py-0.5 text-sm text-white/90"><span>{n}</span><span className="font-mono text-emerald-300">{v}%</span></div>
             ))}
           </div>
           {/* live feed */}
           <div className={`${panel} absolute bottom-0 right-[2%] w-[48%] p-4 sm:w-[36%]`} style={{ transform: "translateZ(180px)" }}>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-mist/60"><MousePointerClick className="size-3.5" aria-hidden /> Just now</div>
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-mist/75"><MousePointerClick className="size-3.5" aria-hidden /> Just now</div>
             <ul className="space-y-1.5" aria-live="off">
-              {feed.map((f, i) => <li key={f + i} className="text-sm text-white/90" style={{ opacity: 1 - i * 0.3 }}>{f}</li>)}
+              {feed.map((f, i) => <li key={f + i} className="text-sm text-white/90" style={{ opacity: 1 - i * 0.12 }}>{f}</li>)}
             </ul>
           </div>
         </div>
       </Tilt3D>
-      <p className="mt-6 text-center text-xs text-mist/50">Illustrative data. Move your pointer over the dashboard to tilt it.</p>
+      <p className="mt-6 text-center text-xs text-mist/70">Illustrative data. Move your pointer over the dashboard to tilt it.</p>
     </div>
   );
 }
@@ -210,7 +210,7 @@ export function QrStudio({ qrSvg }: { qrSvg: string }) {
               onClick={() => setI(k)}
               className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all ${i === k ? "border-emerald-400/60 bg-emerald-400/10 text-white" : "border-white/10 text-mist/70 hover:border-white/25"}`}
             >
-              <span><span className="block text-sm font-semibold">{d.label}</span><span className="font-mono text-xs opacity-70">{d.url}</span></span>
+              <span><span className="block text-sm font-semibold">{d.label}</span><span className="font-mono text-xs opacity-90">{d.url}</span></span>
               <ArrowRight className={`size-4 transition-transform ${i === k ? "translate-x-0 text-emerald-300" : "-translate-x-1 opacity-0"}`} aria-hidden />
             </button>
           ))}

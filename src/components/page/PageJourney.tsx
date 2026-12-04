@@ -51,7 +51,7 @@ export function PageJourney({ page }: { page: PageEntry }) {
             return <line key={it.id} x1="100" y1="50" x2={100 + Math.cos(a) * R * 1.9} y2={50 + Math.sin(a) * R * 0.95} stroke="currentColor" className="text-emerald-500/40" strokeWidth="0.4" strokeDasharray="1.4 1.4" vectorEffect="non-scaling-stroke" />;
           })}
         </svg>
-        <div className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-800 p-3 text-center text-[11px] font-bold leading-tight text-white shadow-[0_20px_50px_-15px_rgba(4,120,87,.7)]">
+        <div className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-br from-[#1a7a4a] to-[#0b3f25] p-3 text-center text-[11px] font-bold leading-tight text-white shadow-[0_20px_50px_-15px_rgba(4,120,87,.7)]">
           {short(page.eyebrow, 22)}
         </div>
         {items.map((it, i) => {

@@ -39,7 +39,7 @@ function Shorten({ t }: { t: number }) {
   return (
     <div className={`${mono} space-y-3`}>
       <div className={`truncate ${chip} px-4 py-3 text-ink-400 transition-all duration-500 ${done ? "line-through decoration-ink-400/50" : ""}`}>https://example.com/marketing/campaign/summer-sale?utm_source=…</div>
-      <div className={`flex items-center justify-between rounded-xl bg-forest-950 px-4 py-3.5 text-white shadow-lg transition-all duration-500 ${done ? "translate-y-0 opacity-100" : "translate-y-2 opacity-40"}`}>
+      <div className={`flex items-center justify-between rounded-xl bg-forest-950 px-4 py-3.5 text-white shadow-lg transition-all duration-500 ${done ? "translate-y-0" : "translate-y-1"}`}>
         <span className="font-bold">PRL.gg/<span className="text-gold-400">summer</span></span>
         <span className="inline-flex items-center gap-1 text-[10px] text-emerald-300">{t % 4 === 3 ? <><Check className="size-3.5" /> Copied</> : <Copy className="size-3.5 text-gold-400" />}</span>
       </div>
@@ -141,7 +141,7 @@ function Bulk({ t }: { t: number }) {
   const n = (t % 6) + 1;
   return (
     <div className={`${mono} space-y-1`}>
-      {["summer-ig", "summer-wa", "expo", "launch-qr"].map((r, i) => <div key={r} className={`flex items-center justify-between rounded-md border border-line-soft bg-offwhite px-2 py-1 transition-all duration-500 ${i < n ? "opacity-100" : "opacity-20"}`}><span>PRL.gg/{r}</span>{i < n && <Check className="size-3 text-emerald-600" />}</div>)}
+      {["summer-ig", "summer-wa", "expo", "launch-qr"].map((r, i) => <div key={r} className={`flex items-center justify-between rounded-md border border-line-soft bg-offwhite px-2 py-1 transition-all duration-500 ${i < n ? "opacity-100" : "opacity-80"}`}><span>PRL.gg/{r}</span>{i < n && <Check className="size-3 text-emerald-600" />}</div>)}
     </div>
   );
 }

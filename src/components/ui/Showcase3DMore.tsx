@@ -118,18 +118,18 @@ export function CampaignMap() {
         })}
       </div>
       <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
-        <div className="text-xs font-semibold uppercase tracking-widest text-mist/60">{sel === null ? "Whole campaign" : CH[sel].n}</div>
+        <div className="text-xs font-semibold uppercase tracking-widest text-mist/75">{sel === null ? "Whole campaign" : CH[sel].n}</div>
         <div className="mt-2 text-5xl font-extrabold tabular-nums text-white">{(sel === null ? total : CH[sel].c).toLocaleString("en-US")}</div>
         <div className="mt-1 text-sm text-emerald-300">{sel === null ? "clicks across 5 links" : `${Math.round((CH[sel].c / total) * 100)}% of campaign clicks`}</div>
         <div className="mt-5 space-y-2">
           {CH.map((c, idx) => (
-            <div key={c.slug} className={`transition-opacity ${sel === null || sel === idx ? "opacity-100" : "opacity-30"}`}>
+            <div key={c.slug} className={`transition-opacity ${sel === null || sel === idx ? "opacity-100" : "opacity-70"}`}>
               <div className="flex justify-between text-xs text-white/80"><span>{c.n}</span><span>{c.c.toLocaleString("en-US")}</span></div>
               <div className="mt-1 h-1.5 rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-gold-400" style={{ width: `${(c.c / 4210) * 100}%` }} /></div>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-xs text-mist/50">Illustrative numbers. Select a channel to isolate it.</p>
+        <p className="mt-4 text-xs text-mist/70">Illustrative numbers. Select a channel to isolate it.</p>
       </div>
     </div>
   );
@@ -177,7 +177,7 @@ export function EcosystemOrbit({ items }: { items: OrbitItem[] }) {
         </ul>
       </div>
       <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur" aria-live="polite">
-        <div className="text-xs font-semibold uppercase tracking-widest text-mist/60">{active === null ? "One link, everything around it" : "Capability"}</div>
+        <div className="text-xs font-semibold uppercase tracking-widest text-mist/75">{active === null ? "One link, everything around it" : "Capability"}</div>
         <h3 className="mt-2 text-2xl font-extrabold text-white">{active === null ? "Each capability works on the same link." : items[active].title}</h3>
         <p className="mt-3 text-mist/75">{active === null ? "Hover or tab to a capability to pause the orbit and read what it does." : items[active].body}</p>
       </div>
@@ -209,10 +209,10 @@ export function FinalCta({ signupHref, bookHref }: { signupHref: string; bookHre
             <div aria-hidden className="absolute inset-0 rounded-3xl border border-white/10 bg-white/5" style={{ transform: "translateZ(-60px) translate(24px,24px)" }} />
             <div aria-hidden className="absolute inset-0 rounded-3xl border border-white/10 bg-white/5" style={{ transform: "translateZ(-30px) translate(12px,12px)" }} />
             <div className="relative rounded-3xl border border-white/15 bg-[#0b1f18] p-6 shadow-2xl">
-              <label htmlFor="cta-slug" className="text-xs font-semibold uppercase tracking-widest text-mist/60">Try a slug</label>
+              <label htmlFor="cta-slug" className="text-xs font-semibold uppercase tracking-widest text-mist/75">Try a slug</label>
               <div className="mt-2 flex items-center rounded-2xl bg-white px-4 py-3 font-mono text-lg font-bold text-forest-950">
                 prl.gg/
-                <input id="cta-slug" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="yourname" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-forest-950/30" />
+                <input id="cta-slug" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="yourname" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#04150f]/60" />
               </div>
               <p className="mt-4 text-sm text-mist/70">Preview</p>
               <p className="mt-1 break-all font-mono text-xl text-emerald-300">prl.gg/{clean}</p>
